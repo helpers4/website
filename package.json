@@ -37,7 +37,8 @@
   },
   "devDependencies": {
     "@pagefind/default-ui": "1.6.0",
-    "@types/node": "^26.6.6"
+    "@types/node": "^26.6.6",
+    "typescript": "^5.9.3"
   },
   "packageManager": "pnpm@12.11.2"
 }
