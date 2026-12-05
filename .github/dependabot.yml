@@ -7,6 +7,13 @@ updates:
       day: "monday"
     labels:
       - "dependencies"
+    ignore:
+      # typescript is here only for the typecheck job's tsc. twoslash (through
+      # starlight-theme-nova) needs the TypeScript JS API (ts.sys), which TypeScript 7 no longer
+      # ships: astro build fails with "Cannot read properties of undefined (reading 'readFile')".
+      # The peers ask for ^5 || ^6; lift this once twoslash supports 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       dev-dependencies:
         dependency-type: "development"
