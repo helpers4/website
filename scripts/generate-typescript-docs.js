@@ -91,9 +91,15 @@ function readJson(filePath) {
 }
 
 // For plain-text table cells (prose: descriptions, param docs) — full Markdown escaping
-// so stray `_`/`*`/etc. in a sentence don't get misinterpreted as formatting.
+// so stray `_`/`*`/etc. in a sentence don't get misinterpreted as formatting. Inline code
+// spans from the JSDoc are kept as code spans (escaped like a code cell): escaping their
+// backticks would show them literally and, worse, let GFM autolink a URL that sits inside one
+// (`http://x` became a link to `http://x%5C%60%5C`, which the link check reports as broken).
 function escapeMarkdownProse(str) {
-  return escape(str || '', { cell: true });
+  return (str || '')
+    .split(/(`[^`\n]+`)/)
+    .map((part, i) => (i % 2 ? `\`${escapeMarkdownCodeCell(part.slice(1, -1))}\`` : escape(part, { cell: true })))
+    .join('');
 }
 
 // For table cells wrapped in `backticks` (code spans: function/type names) — CommonMark
