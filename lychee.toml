@@ -27,6 +27,8 @@ exclude = [
   '^https://github\.com/helpers4/[^/]+/(edit|blob|tree)/',
   # Answers 403 to any automated client, from a browser the page is fine.
   '^https://openhub\.net/',
+  # Same for npm: every package page answers 403 to the link checker (Cloudflare bot challenge).
+  '^https://www\.npmjs\.com/',
 ]
 
 exclude_path = [
