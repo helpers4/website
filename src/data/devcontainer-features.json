@@ -77,7 +77,7 @@
       "id": "claude-dev",
       "name": "Claude Code Development Environment",
       "description": "Installs the Claude Code IDE extension (anthropic.claude-code) for VS Code and Cursor, and optionally the claude CLI. Persists ~/.claude (credentials, config, memory) across rebuilds and Codespaces via a Docker named volume, dedicated to this devcontainer. Also self-heals your devcontainer setup.",
-      "version": "1.4.3",
+      "version": "1.4.4",
       "options": {
         "username": {
           "type": "string",
@@ -249,7 +249,7 @@
       "id": "jj",
       "name": "Jujutsu (jj)",
       "description": "Installs the jj CLI (Jujutsu, a Git-compatible VCS) and the VisualJJ extension, ready to use with no setup: identity and commit signing taken from your git config, your repo turned into a colocated jj repo, jj config kept across rebuilds, and safe defaults when Claude Code or another AI agent runs jj. Also self-heals your devcontainer setup.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "options": {
         "username": {
           "type": "string",
