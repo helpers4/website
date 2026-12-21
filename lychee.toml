@@ -29,6 +29,8 @@ exclude = [
   '^https://openhub\.net/',
   # Same for npm: every package page answers 403 to the link checker (Cloudflare bot challenge).
   '^https://www\.npmjs\.com/',
+  # Same for the Claude Code web app, which sits behind a login.
+  '^https://claude\.ai/code',
 ]
 
 exclude_path = [
