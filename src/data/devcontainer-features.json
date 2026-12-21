@@ -223,7 +223,7 @@
       "id": "github-dev",
       "name": "GitHub Development Environment",
       "description": "GitHub CLI (gh) and GitHub VS Code platform extensions (Pull Requests & Issues, GitHub Actions, RemoteHub). For Copilot Chat and AI generation instructions use the copilot-dev feature.",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "options": {
         "ghVersion": {
           "type": "string",
