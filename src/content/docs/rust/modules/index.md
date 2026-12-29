@@ -31,7 +31,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.11", default-features = false, features = ["string", "hex"] }
+helpers4 = { version = "0.0.12", default-features = false, features = ["string", "hex"] }
 ```
 
 ## Modules
@@ -75,4 +75,4 @@ helpers4 = { version = "0.0.11", default-features = false, features = ["string",
 
 Import through the module path (`helpers4::string::capitalize`): names can repeat across modules on purpose, so never glob-import a module.
 
-Documented version: **0.0.11**. Minimum supported Rust version: **1.85**.
+Documented version: **0.0.12**. Minimum supported Rust version: **1.85**.

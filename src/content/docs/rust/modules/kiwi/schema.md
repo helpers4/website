@@ -27,7 +27,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.11", default-features = false, features = ["kiwi"] }
+helpers4 = { version = "0.0.12", default-features = false, features = ["kiwi"] }
 ```
 
 ## Definition
@@ -135,7 +135,9 @@ file). Bytes after the value are left alone.
 **Errors**
 
 A [`KiwiError`](#error-type-kiwierror) when `root` is unknown, the data is truncated or invalid (a message with a
-field id its definition lacks, a bad string), or it nests deeper than 64 levels.
+field id its definition lacks, a bad string), it nests deeper than 64 levels, or it holds a
+struct that takes no byte ([`KiwiError::EmptyStruct`](#error-type-kiwierror)): a few bytes could otherwise ask for
+billions of values.
 
 **Examples**
 
@@ -191,9 +193,15 @@ pub enum KiwiError {
     /// The data nests deeper than the decoder allows (a malformed or hostile schema can recurse
     /// forever).
     TooDeep,
+    /// A struct whose value takes no byte of the data: one without fields, or made only of such
+    /// structs. A few bytes could then announce billions of values.
+    EmptyStruct {
+        /// The struct definition.
+        name: String,
+    },
 }
 ```
 
 ## Source
 
-[src/kiwi/schema.rs](https://github.com/helpers4/rust/blob/v0.0.11/src/kiwi/schema.rs#L30)
+[src/kiwi/schema.rs](https://github.com/helpers4/rust/blob/v0.0.12/src/kiwi/schema.rs#L34)

@@ -25,7 +25,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.11", default-features = false, features = ["font"] }
+helpers4 = { version = "0.0.12", default-features = false, features = ["font"] }
 ```
 
 ## Signature
@@ -86,4 +86,4 @@ pub enum FontError {
 
 ## Source
 
-[src/font/font_count.rs](https://github.com/helpers4/rust/blob/v0.0.11/src/font/font_count.rs#L31)
+[src/font/font_count.rs](https://github.com/helpers4/rust/blob/v0.0.12/src/font/font_count.rs#L31)

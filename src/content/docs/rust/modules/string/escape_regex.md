@@ -28,7 +28,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.11", default-features = false, features = ["string"] }
+helpers4 = { version = "0.0.12", default-features = false, features = ["string"] }
 ```
 
 ## Signature
@@ -58,4 +58,4 @@ assert_eq!(escape_regex("plain text"), "plain text");
 
 ## Source
 
-[src/string/escape_regex.rs](https://github.com/helpers4/rust/blob/v0.0.11/src/string/escape_regex.rs#L33)
+[src/string/escape_regex.rs](https://github.com/helpers4/rust/blob/v0.0.12/src/string/escape_regex.rs#L33)
