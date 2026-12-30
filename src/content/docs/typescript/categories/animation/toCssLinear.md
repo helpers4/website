@@ -3,7 +3,7 @@ title: "toCssLinear"
 sidebar:
   label: "toCssLinear"
 description: "Samples an easing function into a CSS `linear()` easing, so any curve (a spring, a custom bounce) can be played by CSS…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Samples an easing function into a CSS `linear()` easing, so any curve (a spring, a
@@ -34,8 +34,8 @@ toCssLinear(easing: function, samples: number): string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `easing` | `function` | The easing function over \`\[0, 1\]\` |
-| `samples` | `number` | Number of points, evenly spaced in time, at least \`2\`\. Defaults to \`32\`\. |
+| `easing` | `function` | The easing function over `[0, 1]` |
+| `samples` | `number` | Number of points, evenly spaced in time, at least `2`\. Defaults to `32`\. |
 
 ## Returns
 

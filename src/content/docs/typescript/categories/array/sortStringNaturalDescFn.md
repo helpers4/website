@@ -3,7 +3,7 @@ title: "sortStringNaturalDescFn"
 sidebar:
   label: "sortStringNaturalDescFn"
 description: "Sort strings in descending order using natural (human-friendly) ordering."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Sort strings in descending order using natural (human-friendly) ordering.

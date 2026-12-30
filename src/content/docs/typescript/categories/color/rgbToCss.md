@@ -3,7 +3,7 @@ title: "rgbToCss"
 sidebar:
   label: "rgbToCss"
 description: "Formats an RGB(A) color as a CSS `rgb()` value, in the modern space-separated syntax that every current browser and SVG…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Formats an RGB(A) color as a CSS `rgb()` value, in the modern space-separated syntax that
@@ -33,7 +33,7 @@ rgbToCss(color: RgbColor): string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `color` | `RgbColor` | The color to format\. \`a\` defaults to 1 \(opaque\) when omitted\. |
+| `color` | `RgbColor` | The color to format\. `a` defaults to 1 \(opaque\) when omitted\. |
 
 ## Returns
 

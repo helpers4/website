@@ -3,7 +3,7 @@ title: "hslToRgb"
 sidebar:
   label: "hslToRgb"
 description: "Converts an HSL(A) color into RGB(A)."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Converts an HSL(A) color into RGB(A).
@@ -29,7 +29,7 @@ hslToRgb(color: HslColor): RgbColor
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `color` | `HslColor` | The color to convert\. \`h\` is normalized modulo 360 \(negative   values wrap around\), \`s\`/\`l\` are expected in 0\-100, \`a\` defaults to 1   \(opaque\) when omitted\. |
+| `color` | `HslColor` | The color to convert\. `h` is normalized modulo 360 \(negative   values wrap around\), `s`/`l` are expected in 0\-100, `a` defaults to 1   \(opaque\) when omitted\. |
 
 ## Returns
 

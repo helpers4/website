@@ -3,7 +3,7 @@ title: "rgbToHsb"
 sidebar:
   label: "rgbToHsb"
 description: "Converts an RGB(A) color into HSB(A), the model design tools (Figma, Sketch, XD) show in their color pickers."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Converts an RGB(A) color into HSB(A), the model design tools (Figma, Sketch, XD) show in their
@@ -32,7 +32,7 @@ rgbToHsb(color: RgbColor): HsbColor
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `color` | `RgbColor` | The color to convert\. \`r\`/\`g\`/\`b\` are expected in 0\-255,   \`a\` defaults to 1 \(opaque\) when omitted\. |
+| `color` | `RgbColor` | The color to convert\. `r`/`g`/`b` are expected in 0\-255,   `a` defaults to 1 \(opaque\) when omitted\. |
 
 ## Returns
 

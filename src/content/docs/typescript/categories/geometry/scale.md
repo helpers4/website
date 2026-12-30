@@ -3,7 +3,7 @@ title: "scale"
 sidebar:
   label: "scale"
 description: "A matrix that scales points from the origin."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 A matrix that scales points from the origin.
@@ -30,7 +30,7 @@ scale(sx: number, sy: number): Matrix
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `sx` | `number` | Horizontal factor |
-| `sy` | `number` | Vertical factor, \`sx\` by default |
+| `sy` | `number` | Vertical factor, `sx` by default |
 
 ## Returns
 

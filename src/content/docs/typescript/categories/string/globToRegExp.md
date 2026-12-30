@@ -3,7 +3,7 @@ title: "globToRegExp"
 sidebar:
   label: "globToRegExp"
 description: "Compiles a glob pattern into a `RegExp` that matches the whole string."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Compiles a glob pattern into a `RegExp` that matches the whole string. By default only the two
@@ -38,7 +38,7 @@ globToRegExp(pattern: string, options: boolean | GlobOptions): RegExp
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `pattern` | `string` | The glob pattern to compile |
-| `options` | `boolean \| GlobOptions` | Case sensitivity, or GlobOptions\. A boolean is the case sensitivity \(defaults to \`true\`\)\. |
+| `options` | `boolean \| GlobOptions` | Case sensitivity, or GlobOptions\. A boolean is the case sensitivity \(defaults to `true`\)\. |
 
 ## Returns
 

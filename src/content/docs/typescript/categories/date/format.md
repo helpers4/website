@@ -3,7 +3,7 @@ title: "format"
 sidebar:
   label: "format"
 description: "Formats a date as a short label that does not depend on the machine: UTC, English, and `Jul 27, 2026` by default."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Formats a date as a short label that does not depend on the machine: UTC, English, and
@@ -37,8 +37,8 @@ format(date: DateLike, formatOptions: DateTimeFormatOptions, locale: string): st
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `date` | `DateLike` | The date to format |
-| `formatOptions` | `DateTimeFormatOptions` | \`Intl\.DateTimeFormat\` options \(default: day, short month, year\) |
-| `locale` | `string` | BCP 47 locale tag \(default: \`'en'\`\) |
+| `formatOptions` | `DateTimeFormatOptions` | `Intl.DateTimeFormat` options \(default: day, short month, year\) |
+| `locale` | `string` | BCP 47 locale tag \(default: `'en'`\) |
 
 ## Returns
 

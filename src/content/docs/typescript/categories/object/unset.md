@@ -3,7 +3,7 @@ title: "unset"
 sidebar:
   label: "unset"
 description: "Removes the value at a dot/bracket-notation path or explicit key array, mutating the object in place."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Removes the value at a dot/bracket-notation path or explicit key array,
@@ -38,7 +38,7 @@ unset<T extends object>(obj: T, path: string | readonly PropertyKey[]): T
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `obj` | `T` | The object to mutate |
-| `path` | `string \| readonly PropertyKey[]` | Dot/bracket\-notation string, or explicit \`PropertyKey\[\]\` |
+| `path` | `string \| readonly PropertyKey[]` | Dot/bracket\-notation string, or explicit `PropertyKey[]` |
 
 ## Returns
 

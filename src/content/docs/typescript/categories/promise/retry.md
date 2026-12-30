@@ -3,7 +3,7 @@ title: "retry"
 sidebar:
   label: "retry"
 description: "Retries a promise-returning function until it succeeds or runs out of attempts, then rejects with the last error, waiti…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Retries a promise-returning function until it succeeds or runs out of attempts, then rejects
@@ -33,8 +33,8 @@ retry<T>(fn: function, maxAttempts?: number, delayMs?: number): Promise<T>
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `fn` | `function` | The function to retry, called with the 1\-based number of the attempt |
-| `maxAttempts` | `number` | Maximum number of attempts, the first one included \(default \`3\`\) *(optional)* |
-| `delayMs` | `number` | Delay between attempts in milliseconds \(default \`1000\`\) *(optional)* |
+| `maxAttempts` | `number` | Maximum number of attempts, the first one included \(default `3`\) *(optional)* |
+| `delayMs` | `number` | Delay between attempts in milliseconds \(default `1000`\) *(optional)* |
 
 ## Returns
 

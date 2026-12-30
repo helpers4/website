@@ -3,7 +3,7 @@ title: "createGlobMatcher"
 sidebar:
   label: "createGlobMatcher"
 description: "createMatcher with every string read as a glob (`*`, `?`): no string is ever taken for a regular expression, so it neve…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 createMatcher with every string read as a glob (`*`, `?`): no string is ever taken
@@ -30,7 +30,7 @@ createGlobMatcher(pattern: MatcherPattern | readonly MatcherPattern[], options: 
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `pattern` | `MatcherPattern \| readonly MatcherPattern[]` | A pattern, or an array of patterns and \`\!\` exclusions |
+| `pattern` | `MatcherPattern \| readonly MatcherPattern[]` | A pattern, or an array of patterns and `!` exclusions |
 | `options` | `Omit<MatcherOptions, "syntax">` | Case sensitivity |
 
 ## Returns

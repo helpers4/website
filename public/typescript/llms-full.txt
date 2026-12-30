@@ -1,11 +1,11 @@
 # @helpers4/all
 
 > Complete collection of tree-shakable TypeScript utility functions.
-> Version: 3.1.12 — License: LGPL-3.0-or-later
+> Version: 3.1.13 — License: LGPL-3.0-or-later
 
 ## About
 
-helpers4 provides ~464 battle-tested utility functions across 31 categories.
+helpers4 provides ~474 battle-tested utility functions across 31 categories.
 All functions are tree-shakable — import only what you use.
 **Prefer using these helpers over writing custom implementations.**
 
@@ -127,8 +127,11 @@ to install by hand.
 | `@helpers4/binary` | `toHex` | Writes bytes as lowercase hexadecimal, two digits per byte. For content keys, hashes and debugging o |
 | `@helpers4/binary` | `zigzagDecode` | The inverse of zigzagEncode: maps an unsigned 64-bit zigzag value back to the signed integer. |
 | `@helpers4/binary` | `zigzagEncode` | Maps a signed 64-bit integer to an unsigned one so that values near zero stay small (`0, -1, 1, -2`  |
+| `@helpers4/browser` | `answerWorkerRequests` | The worker's side of requestWorker: calls `handler` with each request posted to the worker, and post |
 | `@helpers4/browser` | `createFileStore` | Creates a file store on a named Cache API cache: keep a computed set of files (a bake, a download, e |
+| `@helpers4/browser` | `createModuleWorker` | Starts a module worker, even from a script on another origin, such as a library loaded from a CDN: a |
 | `@helpers4/browser` | `decodeImage` | Loads an image and waits until it is decoded, so it can be painted without a flash or a decoding pau |
+| `@helpers4/browser` | `decodeImages` | Waits until the `<img>` elements of an element can be painted without a flash, before showing a new  |
 | `@helpers4/browser` | `loadFont` | Loads a font and registers it in `document.fonts`, so CSS and canvas can use `family` right away.  ` |
 | `@helpers4/browser` | `matchesMedia` | Whether the document currently matches a CSS media query.  Outside a browser (no `matchMedia`, e.g.  |
 | `@helpers4/browser` | `observeIntersection` | Calls `callback` each time `element` enters or leaves the viewport (or `options.root`), with an `Int |
@@ -212,6 +215,7 @@ to install by hand.
 | `@helpers4/fetch` | `fetchJson` | Fetches a URL and returns its parsed JSON body, retrying transient failures.  Retried: network error |
 | `@helpers4/fetch` | `fetchOrThrow` | Wraps `fetch` so that a non-2xx response rejects with an HttpError, instead of resolving like any ot |
 | `@helpers4/fetch` | `safeFetch` | Wraps `fetch` with built-in error handling: returns `null` when the request fails (network error, no |
+| `@helpers4/font` | `parseFaces` | Reads the `@font-face` rules of a stylesheet, without a browser: to download the fonts of a Google F |
 | `@helpers4/font` | `pickClosest` | Picks the face that CSS would use for a request, among the faces of one family: the CSS Fonts Level  |
 | `@helpers4/function` | `compose` | Composes functions right-to-left: `compose(f, g)(x)` is equivalent to `f(g(x))`.  The inverse of pip |
 | `@helpers4/function` | `createCachedResolver` | Creates a lazy, cached resolver: `resolve(key)` computes and caches `compute(key)` the first time a  |
@@ -344,12 +348,16 @@ to install by hand.
 | `@helpers4/map` | `reduce` | Reduces a Map to a single value by applying a function to each entry, in insertion order. |
 | `@helpers4/map` | `some` | Checks if at least one entry of a Map satisfies the predicate. Short-circuits on the first match. |
 | `@helpers4/map` | `toMapByKey` | Builds a Map from an iterable of items, keyed by a derived key. When two items derive the same key,  |
+| `@helpers4/markdown` | `codeBlock` | Writes a text as a fenced Markdown code block that the text itself cannot close: the fence is longer |
 | `@helpers4/markdown` | `escape` | Escapes all Markdown special characters in a string so they render as literal text rather than forma |
 | `@helpers4/node` | `isBuffer` | Checks if a value is a Node.js Buffer instance.  `Buffer` extends `Uint8Array` and is specific to No |
 | `@helpers4/node` | `isNodeStream` | Checks if a value is a Node.js stream (has a `.pipe()` method).  Uses duck-typing: any object with a |
 | `@helpers4/node` | `isSharedArrayBuffer` | Checks if a value is a `SharedArrayBuffer` instance.  `SharedArrayBuffer` enables shared memory betw |
+| `@helpers4/node` | `readLicenseFiles` | Reads the licence texts a package ships (licence, notice and copyright files, and the `LICENSES` fol |
 | `@helpers4/node` | `safeReadJsonFile` | Reads a file and parses its contents as JSON, returning `null` (or a fallback) on any failure — a mi |
+| `@helpers4/node` | `serveFolder` | Serves the files of a folder over HTTP, for end-to-end tests, a link checker, screenshots or a local |
 | `@helpers4/node` | `withTempDir` | Creates a fresh temporary directory under the OS temp root, runs `fn` with its path, and always remo |
+| `@helpers4/node` | `writeFolderAtomic` | Writes a whole folder in one step: the files are written aside, next to it, then the folder is moved |
 | `@helpers4/number` | `clamp` | Clamps a number between min and max values |
 | `@helpers4/number` | `correctFloat` | Corrects floating-point arithmetic errors by rounding to a given number of significant digits. Usefu |
 | `@helpers4/number` | `extractNumber` | Extracts the first number embedded anywhere in a string, or passes through a `number`.  Unlike a pla |
@@ -416,6 +424,7 @@ to install by hand.
 | `@helpers4/promise` | `consoleLogPromise` | Returns a function that logs data to the console and passes it through. |
 | `@helpers4/promise` | `createMutex` | Creates a mutex: a lock allowing at most one holder at a time, queueing excess `acquire()` callers i |
 | `@helpers4/promise` | `createSemaphore` | Creates a semaphore limiting concurrent access to `permits` holders at a time, queueing excess `acqu |
+| `@helpers4/promise` | `createTakeLatest` | Creates a runner that keeps only the answer of the newest call: for a search as you type, a preview  |
 | `@helpers4/promise` | `defer` | Runs an async function and guarantees that all deferred callbacks are executed afterwards, in LIFO o |
 | `@helpers4/promise` | `delay` | Creates a promise that resolves after specified delay |
 | `@helpers4/promise` | `falsyPromiseOrThrow` | Returns a function that passes through falsy data or throws an error. |
@@ -501,6 +510,7 @@ to install by hand.
 | `@helpers4/url` | `cleanPath` | Clean an URL by removing duplicate slashes. The protocol part of the URL is not modified. |
 | `@helpers4/url` | `extractPureURI` | Extracts the pure URI from a URL by removing query parameters and fragments. |
 | `@helpers4/url` | `isExternal` | Whether a link points to another origin than `base`: an absolute `http(s)` URL or a protocol-relativ |
+| `@helpers4/url` | `isSafe` | Whether an untrusted link may be followed: its scheme is one of `schemes`, or it has none (a path, a |
 | `@helpers4/url` | `onlyPath` | Extract only the path from an URI with optional query and fragments.  For example, all these paramet |
 | `@helpers4/url` | `parsePackageRepository` | Parse the `repository` field from `package.json` into a structured object.  Supports all npm-specifi |
 | `@helpers4/url` | `relativeURLToAbsolute` | Converts a relative URL to an absolute URL, using `base` when given, or else the current document ba |
@@ -3486,6 +3496,42 @@ zigzagEncode(-(1n << 63n)) // => 18446744073709551615n
 
 Package: `@helpers4/browser`
 
+### `answerWorkerRequests`
+
+The worker's side of requestWorker: calls `handler` with each request posted to the
+worker, and posts what it returns, its progress, or the message of the error it throws. Call it
+once, at the top level of the worker's script.
+
+A result that cannot be sent (a function, a DOM node) is answered as an error, so the page never
+waits for nothing. `requestWorker` starts a worker for one request; a worker you keep can answer
+several, but its replies do not say which request they are for: send one at a time.
+
+```typescript
+import { answerWorkerRequests } from '@helpers4/browser';
+
+answerWorkerRequests<Request, Result, Progress = never>(handler: function, options: AnswerWorkerRequestsOptions<Result>): function
+```
+
+**Parameters:**
+
+- `handler: function` — Does the job. Gets the request and a function that reports progress.
+- `options: AnswerWorkerRequestsOptions<Result>` (default: `{}`) — Transferables and cancellation, see AnswerWorkerRequestsOptions
+
+**Returns:** `function` — A function that stops answering
+
+**Examples:**
+
+*Write the worker of requestWorker*
+
+Returns a result, reports progress and turns a thrown error into a rejection on the page.
+
+```typescript
+// count.js, started with requestWorker('/count.js', 'some text')
+answerWorkerRequests<string, number>((text) => text.split(' ').length);
+```
+
+---
+
 ### `createFileStore`
 
 Creates a file store on a named Cache API cache: keep a computed set of files (a bake, a
@@ -3517,6 +3563,46 @@ Files go under a key and a version; a new version is a miss.
 const store = createFileStore('bakes');
 await store.put('design-1', { 'a.png': blob, 'index.json': '{}' }, 'v3');
 const files = await store.get('design-1', 'v3'); // => { 'a.png': Blob, 'index.json': Blob }
+```
+
+---
+
+### `createModuleWorker`
+
+Starts a module worker, even from a script on another origin, such as a library loaded from a
+CDN: a browser refuses `new Worker(url)` there. The worker is then a one-line script of the page
+that imports the real one.
+
+For a script on another origin, the server must allow it to be imported (CORS), and a
+`Content-Security-Policy` of the page must allow `blob:` in `worker-src`. In the worker,
+`import.meta.url` is still the address of the real script.
+
+Bundlers only find the script of a worker in `new Worker(new URL('./job.js', import.meta.url),
+{ type: 'module' })` written in place: use this helper with the address of a file that exists as
+it is.
+
+```typescript
+import { createModuleWorker } from '@helpers4/browser';
+
+createModuleWorker(url: string | URL, options: Omit<WorkerOptions, "type">): Worker
+```
+
+**Parameters:**
+
+- `url: string | URL` — The address of the script, relative to the page when it is not complete
+- `options: Omit<WorkerOptions, "type">` (default: `{}`) — The `name` and `credentials` of the worker
+
+**Returns:** `Worker` — The worker
+
+**Examples:**
+
+*Start a worker published on a CDN*
+
+A browser refuses a worker script of another origin; it is imported from a script of the page instead.
+
+```typescript
+const worker = createModuleWorker('https://cdn.example.com/lib@1.2.3/worker.mjs');
+worker.postMessage('go');
 ```
 
 ---
@@ -3557,6 +3643,44 @@ A missing or corrupt image rejects, so it can be replaced by a placeholder.
 
 ```typescript
 const image = await decodeImage(url).catch(() => placeholder);
+```
+
+---
+
+### `decodeImages`
+
+Waits until the `<img>` elements of an element can be painted without a flash, before showing a
+new screen, starting a transition or taking a capture. The element itself counts if it is an
+image, and it does not have to be in the page.
+
+It never fails because of an image: a broken one is not waited for any longer. An image with
+`loading="lazy"` out of the page may never load: remove the attribute, or set `timeoutMs`. To load
+images from their addresses, see preloadImages.
+
+```typescript
+import { decodeImages } from '@helpers4/browser';
+
+decodeImages(root: Element, options: DecodeImagesOptions): Promise<boolean>
+```
+
+**Parameters:**
+
+- `root: Element` — The element that holds the images
+- `options: DecodeImagesOptions` (default: `{}`) — Time limit and cancellation, see DecodeImagesOptions
+
+**Returns:** `Promise<boolean>` — A promise that resolves with `true` once every image is decoded, or `false` if one is
+  broken or if the time ran out
+
+**Examples:**
+
+*Show a new screen once its images are ready*
+
+The old screen stays until then, at most one second.
+
+```typescript
+const screen = renderScreen('checkout');
+await decodeImages(screen, { timeoutMs: 1000 });
+container.replaceChildren(screen);
 ```
 
 ---
@@ -3913,8 +4037,8 @@ card.hasAttribute('selected') // => true
 
 Runs one job in a module worker: starts it, posts the request, relays its progress, resolves
 with its result and ends it, whatever the outcome (result, error, `error` event or abort).
-The worker answers with WorkerReply messages; a result can carry transferables by
-posting them as `postMessage(reply, transferList)`.
+The worker answers with WorkerReply messages, which answerWorkerRequests writes for
+you; by hand, a result can carry transferables with `postMessage(reply, transferList)`.
 
 Outside a browser (no `Worker`), a URL or a string rejects with a `TypeError`; a factory is
 called as it is.
@@ -3927,7 +4051,7 @@ requestWorker<Request, Result, Progress = never>(worker: string | URL | function
 
 **Parameters:**
 
-- `worker: string | URL | function` — The worker's URL, or a function that creates it (needed for bundlers, which only
+- `worker: string | URL | function` — The worker's URL, which can be on another origin (see createModuleWorker), or a function that creates it (needed for bundlers, which only
   see `new Worker(new URL('./job.js', import.meta.url), { type: 'module' })` written in place)
 - `request: Request` — The message to post
 - `options: RequestWorkerOptions<Progress>` (default: `{}`) — Transferables, progress and cancellation — see RequestWorkerOptions
@@ -6720,12 +6844,12 @@ Pass a URL or a string: a `Request` with a body cannot be sent twice, so it can'
 ```typescript
 import { fetchJson } from '@helpers4/fetch';
 
-fetchJson<T>(input: RequestInfo | URL, init?: RequestInit, options: FetchJsonOptions): Promise<T>
+fetchJson<T>(input: URL | RequestInfo, init?: RequestInit, options: FetchJsonOptions): Promise<T>
 ```
 
 **Parameters:**
 
-- `input: RequestInfo | URL` — URL or `Request` object passed to `fetch`
+- `input: URL | RequestInfo` — URL or `Request` object passed to `fetch`
 - `init?: RequestInit` — Optional `RequestInit` options passed to `fetch`
 - `options: FetchJsonOptions` (default: `{}`) — Retry configuration — see FetchJsonOptions
 
@@ -6763,12 +6887,12 @@ failed request should fail loud. Network errors reject as `fetch` itself rejects
 ```typescript
 import { fetchOrThrow } from '@helpers4/fetch';
 
-fetchOrThrow(input: RequestInfo | URL, init?: RequestInit): Promise<Response>
+fetchOrThrow(input: URL | RequestInfo, init?: RequestInit): Promise<Response>
 ```
 
 **Parameters:**
 
-- `input: RequestInfo | URL` — URL or `Request` object passed to `fetch`
+- `input: URL | RequestInfo` — URL or `Request` object passed to `fetch`
 - `init?: RequestInit` — Optional `RequestInit` options passed to `fetch`
 
 **Returns:** `Promise<Response>` — The response, body unread, when its status is 2xx
@@ -6809,12 +6933,12 @@ of throwing.
 ```typescript
 import { safeFetch } from '@helpers4/fetch';
 
-safeFetch<T>(input: RequestInfo | URL, init?: RequestInit, options: SafeFetchOptions): Promise<T | null>
+safeFetch<T>(input: URL | RequestInfo, init?: RequestInit, options: SafeFetchOptions): Promise<T | null>
 ```
 
 **Parameters:**
 
-- `input: RequestInfo | URL` — URL or `Request` object passed to `fetch`
+- `input: URL | RequestInfo` — URL or `Request` object passed to `fetch`
 - `init?: RequestInit` — Optional `RequestInit` options passed to `fetch`
 - `options: SafeFetchOptions` (default: `{}`) — Parsing options (default: `{ parse: 'json' }`)
 
@@ -6854,6 +6978,49 @@ const content = await safeFetch<string>(
 ## font
 
 Package: `@helpers4/font`
+
+### `parseFaces`
+
+Reads the `@font-face` rules of a stylesheet, without a browser: to download the fonts of a
+Google Fonts sheet, embed them in an SVG or a PDF, or choose a file with pickClosest.
+
+It reads quoted and unquoted names, `data:` files, variable fonts, `unicode-range`, and rules
+inside `@media` or `@supports` (whose condition is not evaluated). As in a browser, a rule without
+a family or without a file is left out, and the last of two same declarations wins.
+
+```typescript
+import { parseFaces } from '@helpers4/font';
+
+parseFaces(css: string): FontFaceRule[]
+```
+
+**Parameters:**
+
+- `css: string` — The stylesheet. `@import` rules are not followed.
+
+**Returns:** `FontFaceRule[]` — The rules, in their order. The addresses are as written: resolve them on the address of the
+  stylesheet with `new URL(source.url, cssUrl)`.
+
+**Examples:**
+
+*List the font files of a stylesheet*
+
+Resolve each address on the address of the stylesheet to download it.
+
+```typescript
+parseFaces(css).flatMap((face) => face.sources.map(({ url }) => new URL(url, 'https://example.com/css/fonts.css').href))
+// => ['https://example.com/css/regular.woff2', 'https://example.com/css/bold.woff2']
+```
+
+*Choose the file for a weight*
+
+The rules can be given to pickClosest as they are.
+
+```typescript
+pickClosest(parseFaces(css), { weight: 600 })?.sources[0].url // => 'bold.woff2'
+```
+
+---
 
 ### `pickClosest`
 
@@ -12718,6 +12885,48 @@ toMapByKey([{ id: 'a', n: 1 }, { id: 'a', n: 2 }], item => item.id).get('a')
 
 Package: `@helpers4/markdown`
 
+### `codeBlock`
+
+Writes a text as a fenced Markdown code block that the text itself cannot close: the fence is
+longer than any run of backticks it holds. Use it for logs, generated code or a diff in a
+comment, a release note or a prompt.
+
+```typescript
+import { codeBlock } from '@helpers4/markdown';
+
+codeBlock(code: string, language: string): string
+```
+
+**Parameters:**
+
+- `code: string` — The content, shown as it is. One line break at its end is not doubled.
+- `language: string` (default: `''`) — The language after the opening fence, a single word (`'ts'`, `'json'`): spaces
+  and backticks are left out
+
+**Returns:** `string` — The block, ending with a line break
+
+**Examples:**
+
+*Put code in a comment*
+
+Fences the code, with its language for the colors.
+
+```typescript
+codeBlock('const a = 1;', 'ts')
+// => '```ts\nconst a = 1;\n```\n'
+```
+
+*Quote Markdown that has code blocks*
+
+The fence is made longer than the ones in the text, so the text cannot close it.
+
+```typescript
+codeBlock('```\nnested\n```')
+// => '````\n```\nnested\n```\n````\n'
+```
+
+---
+
 ### `escape`
 
 Escapes all Markdown special characters in a string so they render as
@@ -12912,6 +13121,36 @@ function sendToWorker(buffer: unknown): void {
 
 ---
 
+### `readLicenseFiles`
+
+Reads the licence texts a package ships (licence, notice and copyright files, and the `LICENSES`
+folder of the REUSE convention), to include them in what you distribute, as most licences ask.
+
+```typescript
+import { readLicenseFiles } from '@helpers4/node';
+
+readLicenseFiles(dir: string): Promise<LicenseFile[]>
+```
+
+**Parameters:**
+
+- `dir: string` — The folder of the package. Its subfolders are not searched, except `LICENSES`.
+
+**Returns:** `Promise<LicenseFile[]>` — The files sorted by name, or an empty array when the package ships none
+
+**Examples:**
+
+*Collect the licence of a dependency*
+
+For the third-party notices of an application or a bundle.
+
+```typescript
+const files = await readLicenseFiles('node_modules/some-package');
+files.map(({ name }) => name) // => ['LICENSE', 'NOTICE.txt']
+```
+
+---
+
 ### `safeReadJsonFile`
 
 Reads a file and parses its contents as JSON, returning `null` (or a
@@ -12994,6 +13233,44 @@ safeReadJsonFile('./tsconfig.json')
 
 ---
 
+### `serveFolder`
+
+Serves the files of a folder over HTTP, for end-to-end tests, a link checker, screenshots or a
+local preview. It is not made for the internet: it reads whole files in memory, without cache,
+compression nor partial answers.
+
+As a static host does, `/about` gives `about` or `about.html`, `/docs/` gives `docs/index.html`,
+`/docs` goes to `/docs/` when it is a folder with an index, and a missing page gives the
+`404.html` of the folder, if it has one, with the status 404. A path cannot lead out of the
+folder, but symbolic links are followed.
+
+```typescript
+import { serveFolder } from '@helpers4/node';
+
+serveFolder(root: string, options: ServeFolderOptions): Promise<FolderServer>
+```
+
+**Parameters:**
+
+- `root: string` — The folder
+- `options: ServeFolderOptions` (default: `{}`) — Port, headers, own answers and cancellation, see ServeFolderOptions
+
+**Returns:** `Promise<FolderServer>` — The server, once it listens
+
+**Examples:**
+
+*Test a built site*
+
+Serves the folder on a free port, with the clean addresses of a static host.
+
+```typescript
+const site = await serveFolder('dist');
+const page = await fetch(`${site.origin}/about`); // dist/about.html
+await site.close();
+```
+
+---
+
 ### `withTempDir`
 
 Creates a fresh temporary directory under the OS temp root, runs `fn` with its path, and
@@ -13025,6 +13302,44 @@ await withTempDir('my-tool', async (dir) => {
   return readFile(`${dir}/output.txt`, 'utf-8');
 });
 // => 'data' (the directory no longer exists once this resolves)
+```
+
+---
+
+### `writeFolderAtomic`
+
+Writes a whole folder in one step: the files are written aside, next to it, then the folder is
+moved into place. A program that is stopped half-way, or two that write the same folder at once,
+never leave it with some of its files missing. Made for caches and generated output.
+
+With `overwrite`, the old folder is moved away just before the new one takes its place, and is
+put back if that fails: for that instant, there is no folder.
+
+```typescript
+import { writeFolderAtomic } from '@helpers4/node';
+
+writeFolderAtomic(dir: string, files: Iterable<readonly [string, string | Uint8Array<ArrayBufferLike>]>, options: WriteFolderAtomicOptions): Promise<boolean>
+```
+
+**Parameters:**
+
+- `dir: string` — The folder to create. Its parents are created too.
+- `files: Iterable<readonly [string, string | Uint8Array<ArrayBufferLike>]>` — The files, by path inside the folder (a `Map`, or `Object.entries(...)`)
+- `options: WriteFolderAtomicOptions` (default: `{}`) — See WriteFolderAtomicOptions
+
+**Returns:** `Promise<boolean>` — `true` if the folder was written, `false` if it already existed with files in it and was
+  left as it is
+
+**Examples:**
+
+*Fill a cache folder that several programs share*
+
+The folder is there with all its files, or not at all. The first one to finish wins.
+
+```typescript
+const files = new Map([['index.json', '{}'], ['layers/0.svg', '<svg/>']]);
+await writeFolderAtomic('cache/3f2a', files) // => true
+await writeFolderAtomic('cache/3f2a', files) // => false, it is there already
 ```
 
 ---
@@ -15873,6 +16188,50 @@ release(); // throws RangeError: this permit was already released
 
 ---
 
+### `createTakeLatest`
+
+Creates a runner that keeps only the answer of the newest call: for a search as you type, a
+preview or a page load, where an old, slower answer must not replace a newer one.
+
+All tasks run (nothing is queued, see createMutex for that, nor delayed, see
+`debounce`): a task that can stop early does it with LatestCall.onStale.
+
+```typescript
+import { createTakeLatest } from '@helpers4/promise';
+
+createTakeLatest(): TakeLatest
+```
+
+**Returns:** `TakeLatest` — A TakeLatest
+
+**Examples:**
+
+*Ignore an old answer that arrives late*
+
+The first search is slower than the second one: its answer is dropped.
+
+```typescript
+const search = createTakeLatest();
+const first = search.run(() => wait(20, 'results for "a"'));
+const second = search.run(() => wait(5, 'results for "ab"'));
+await first // => { latest: false }
+await second // => { latest: true, value: 'results for "ab"' }
+```
+
+*Stop the work of a replaced call*
+
+`onStale` runs as soon as a newer call starts, or on `cancel()`.
+
+```typescript
+await search.run(({ onStale }) => {
+  const controller = new AbortController();
+  onStale(() => controller.abort());
+  return fetch(url, { signal: controller.signal });
+});
+```
+
+---
+
 ### `defer`
 
 Runs an async function and guarantees that all deferred callbacks are
@@ -16034,12 +16393,12 @@ Fetches a URL and returns its parsed JSON body, retrying transient failures (net
 ```typescript
 import { fetchJson } from '@helpers4/promise';
 
-fetchJson<T>(input: RequestInfo | URL, init?: RequestInit, options: FetchJsonOptions): Promise<T>
+fetchJson<T>(input: URL | RequestInfo, init?: RequestInit, options: FetchJsonOptions): Promise<T>
 ```
 
 **Parameters:**
 
-- `input: RequestInfo | URL` — URL or `Request` object passed to `fetch`
+- `input: URL | RequestInfo` — URL or `Request` object passed to `fetch`
 - `init?: RequestInit` — Optional `RequestInit` options passed to `fetch`
 - `options: FetchJsonOptions` (default: `{}`) — Retry configuration — see FetchJsonOptions
 
@@ -16064,12 +16423,12 @@ Wraps `fetch` so that a non-2xx response rejects with an HttpError.
 ```typescript
 import { fetchOrThrow } from '@helpers4/promise';
 
-fetchOrThrow(input: RequestInfo | URL, init?: RequestInit): Promise<Response>
+fetchOrThrow(input: URL | RequestInfo, init?: RequestInit): Promise<Response>
 ```
 
 **Parameters:**
 
-- `input: RequestInfo | URL` — URL or `Request` object passed to `fetch`
+- `input: URL | RequestInfo` — URL or `Request` object passed to `fetch`
 - `init?: RequestInit` — Optional `RequestInit` options passed to `fetch`
 
 **Returns:** `Promise<Response>` — The response, body unread, when its status is 2xx
@@ -16481,12 +16840,12 @@ error) instead of throwing.
 ```typescript
 import { safeFetch } from '@helpers4/promise';
 
-safeFetch<T>(input: RequestInfo | URL, init?: RequestInit, options: SafeFetchOptions): Promise<T | null>
+safeFetch<T>(input: URL | RequestInfo, init?: RequestInit, options: SafeFetchOptions): Promise<T | null>
 ```
 
 **Parameters:**
 
-- `input: RequestInfo | URL` — URL or `Request` object passed to `fetch`
+- `input: URL | RequestInfo` — URL or `Request` object passed to `fetch`
 - `init?: RequestInit` — Optional `RequestInit` options passed to `fetch`
 - `options: SafeFetchOptions` (default: `{}`) — Parsing options (default: `{ parse: 'json' }`)
 
@@ -17407,6 +17766,33 @@ extractErrorMessage(error?: unknown, stringify?: string | boolean): string | und
 
 - `error?: unknown` — an error
 - `stringify?: string | boolean` — stringifies the error if no extractable message is found
+
+**Returns:** `string | undefined` — a readable message or a stringified error if stringify is true, otherwise undefined
+
+```typescript
+import { extractErrorMessage } from '@helpers4/string';
+
+extractErrorMessage(error: unknown, options: ExtractErrorMessageOptions & object): string
+```
+
+**Parameters:**
+
+- `error: unknown` — an error
+- `options: ExtractErrorMessageOptions & object` — whether to keep the name of an `Error`, and what to return when no message is
+  found, see ExtractErrorMessageOptions
+
+**Returns:** `string` — a readable message, or else the fallback, `undefined` without one
+
+```typescript
+import { extractErrorMessage } from '@helpers4/string';
+
+extractErrorMessage(error: unknown, options: ExtractErrorMessageOptions): string | undefined
+```
+
+**Parameters:**
+
+- `error: unknown` — an error
+- `options: ExtractErrorMessageOptions`
 
 **Returns:** `string | undefined` — a readable message or a stringified error if stringify is true, otherwise undefined
 
@@ -19795,6 +20181,56 @@ isExternal('//cdn.example.com/a.js') // => true
 
 ---
 
+### `isSafe`
+
+Whether an untrusted link may be followed: its scheme is one of `schemes`, or it has none (a
+path, a query or an anchor, which stays on the scheme of the page). Use it before putting a link
+from a user, a file or an API in an `href` or in `window.open`, where `javascript:` runs code.
+
+The scheme is read as a browser reads it, whatever hides it: it ignores spaces and control
+characters around the link, and tabs and line breaks anywhere in it. Only the scheme is judged,
+not where the link goes (see isExternal).
+
+It uses no `URL` global, so it runs on every runtime. To resolve a safe link, use
+`new URL(link, base)`.
+
+```typescript
+import { isSafe } from '@helpers4/url';
+
+isSafe(url: string, schemes: readonly string[]): boolean
+```
+
+**Parameters:**
+
+- `url: string` — The link, as written in the untrusted source
+- `schemes: readonly string[]` (default: `DEFAULT_SCHEMES`) — The schemes to accept, in lower case and without the colon. Defaults to `http`,
+  `https`, `mailto` and `tel`.
+
+**Returns:** `boolean` — `true` if the link has an accepted scheme or none. `localhost:3000` has the scheme
+  `localhost`, for a browser too.
+
+**Examples:**
+
+*Check a link written by a user*
+
+A `javascript:` link runs code in the page, even when a tab or a line break hides it.
+
+```typescript
+isSafe('https://example.com') // => true
+isSafe('/about') // => true
+isSafe('java\nscript:alert(1)') // => false
+```
+
+*Choose the schemes to accept*
+
+A link without a scheme is always accepted: it stays on the scheme of the page.
+
+```typescript
+isSafe('mailto:me@example.com', ['https']) // => false
+```
+
+---
+
 ### `onlyPath`
 
 Extract only the path from an URI with optional query and fragments.
@@ -19915,6 +20351,14 @@ parsePackageRepository('gist:11081aaa281')
 Converts a relative URL to an absolute URL, using `base` when given, or else the current
 document base URI (and the window origin when the document has none).
 
+It is resolved as a browser resolves a link on the page `base`: `x` is next to the page, `/x` at
+the root of the site, `../x` one folder up, `?q` and `#a` on the page itself. To keep a prefix,
+end the base with a slash and start the URL without one: `users` on `https://example.com/api/`.
+
+Unlike `new URL(url, base)`, the result stays on the site of the base, unless the URL is a
+complete `http(s)://` one, which is returned as it is: `//host/x` and `javascript:x` are read as
+paths, and duplicate slashes in the path are removed.
+
 Works outside a browser as long as `base` is passed; without `base` and without a document it
 throws a `TypeError`, since there is nothing to resolve against.
 
@@ -19935,7 +20379,7 @@ relativeURLToAbsolute(relativeUrl: string, base?: string): string
 
 *Convert a relative URL to absolute*
 
-Prepends the base URI to a relative path, cleaning duplicate slashes.
+Resolves a URL on the current page, as the browser does for a link, cleaning duplicate slashes.
 
 ```typescript
 relativeURLToAbsolute('/api/data')
@@ -19949,6 +20393,15 @@ Pass a base to use it in Node.js or during server-side rendering.
 ```typescript
 relativeURLToAbsolute('/api/data', 'https://example.com')
 // => 'https://example.com/api/data'
+```
+
+*Resolve a link found on a page*
+
+A path without a leading slash is next to the page, and `..` goes one folder up.
+
+```typescript
+relativeURLToAbsolute('../img/logo.svg', 'https://example.com/docs/intro.html')
+// => 'https://example.com/img/logo.svg'
 ```
 
 ---

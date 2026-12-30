@@ -3,7 +3,7 @@ title: "mapAsync"
 sidebar:
   label: "mapAsync"
 description: "The async counterpart to `Array.prototype.map`: applies `fn` to every item and resolves to an array of the results, in…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 The async counterpart to `Array.prototype.map`: applies `fn` to every item and resolves to
@@ -41,8 +41,8 @@ mapAsync<T, R>(array: readonly T[], fn: function, options?: number | AsyncArrayO
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `array` | `readonly T[]` | The array to map over |
-| `fn` | `function` | Async \(or sync\) function called with \`\(item, index\)\` |
-| `options` | `number \| AsyncArrayOptions` | Maximum number of concurrent calls \(defaults to unlimited\), or the options   with a \`signal\` to stop — see AsyncArrayOptions *(optional)* |
+| `fn` | `function` | Async \(or sync\) function called with `(item, index)` |
+| `options` | `number \| AsyncArrayOptions` | Maximum number of concurrent calls \(defaults to unlimited\), or the options   with a `signal` to stop — see AsyncArrayOptions *(optional)* |
 
 ## Returns
 

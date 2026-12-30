@@ -3,7 +3,7 @@ title: "parallelSettle"
 sidebar:
   label: "parallelSettle"
 description: "Runs an array of async functions with a concurrency limit, partitioning the outcomes instead of rejecting on the first…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Runs an array of async functions with a concurrency limit, partitioning the outcomes
@@ -37,7 +37,7 @@ parallelSettle<T>(functions: readonly function[], concurrency: number, options: 
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `functions` | `readonly function[]` | Array of functions that return promises |
-| `concurrency` | `number` | Maximum number of concurrent executions\. \`Infinity\` means no cap; any   other non\-finite or non\-positive value \(\`NaN\`, \`0\`, negative\) is clamped to \`1\` \(fully   sequential\) rather than rejected\. |
+| `concurrency` | `number` | Maximum number of concurrent executions\. `Infinity` means no cap; any   other non\-finite or non\-positive value \(`NaN`, `0`, negative\) is clamped to `1` \(fully   sequential\) rather than rejected\. |
 | `options` | `ParallelOptions` | Cancellation — see ParallelOptions\. An abort is not an outcome: it   rejects the whole call with the signal's reason\. |
 
 ## Returns

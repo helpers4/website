@@ -3,7 +3,7 @@ title: "isBuffer"
 sidebar:
   label: "isBuffer"
 description: "Checks if a value is a Node.js Buffer instance."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Checks if a value is a Node.js Buffer instance.

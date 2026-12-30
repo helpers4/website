@@ -3,7 +3,7 @@ title: "satisfiesRange"
 sidebar:
   label: "satisfiesRange"
 description: "Checks if a version satisfies a range, according to the given `scheme` (simple implementation — see each scheme's own d…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Checks if a version satisfies a range, according to the given `scheme` (simple
@@ -61,7 +61,7 @@ satisfiesRange(version: string, range: string, scheme: VersionScheme): boolean
 |-----------|------|-------------|
 | `version` | `string` | Version to check |
 | `range` | `string` | Range pattern \(e\.g\., ">=1\.0\.0", "~1\.2\.0", "^1\.0\.0"\) |
-| `scheme` | `VersionScheme` | Which version scheme to interpret \`version\`/\`range\` as\. Defaults to \`'semver'\`\. |
+| `scheme` | `VersionScheme` | Which version scheme to interpret `version`/`range` as\. Defaults to `'semver'`\. |
 
 ## Returns
 

@@ -3,7 +3,7 @@ title: "levenshteinSimilarity"
 sidebar:
   label: "levenshteinSimilarity"
 description: "Normalized Levenshtein similarity between two strings, in `[0, 1]` — `1` means identical, `0` means completely dissimil…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Normalized Levenshtein similarity between two strings, in `[0, 1]` — `1` means identical,
@@ -33,7 +33,7 @@ levenshteinSimilarity(a: string, b: string, caseSensitive: boolean): number
 |-----------|------|-------------|
 | `a` | `string` | The first string |
 | `b` | `string` | The second string |
-| `caseSensitive` | `boolean` | Whether the comparison is case\-sensitive\. Defaults to \`true\`\. |
+| `caseSensitive` | `boolean` | Whether the comparison is case\-sensitive\. Defaults to `true`\. |
 
 ## Returns
 

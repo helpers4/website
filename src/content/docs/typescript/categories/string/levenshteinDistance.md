@@ -3,7 +3,7 @@ title: "levenshteinDistance"
 sidebar:
   label: "levenshteinDistance"
 description: "Levenshtein edit distance between two strings — the minimum number of single-character insertions, deletions, or substi…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Levenshtein edit distance between two strings — the minimum number of single-character
@@ -32,7 +32,7 @@ levenshteinDistance(a: string, b: string, caseSensitive: boolean): number
 |-----------|------|-------------|
 | `a` | `string` | The first string |
 | `b` | `string` | The second string |
-| `caseSensitive` | `boolean` | Whether the comparison is case\-sensitive\. Defaults to \`true\`\. |
+| `caseSensitive` | `boolean` | Whether the comparison is case\-sensitive\. Defaults to `true`\. |
 
 ## Returns
 

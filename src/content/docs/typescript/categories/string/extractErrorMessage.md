@@ -3,7 +3,7 @@ title: "extractErrorMessage"
 sidebar:
   label: "extractErrorMessage"
 description: "Convert an error to a readable message."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Convert an error to a readable message.
@@ -63,6 +63,19 @@ When stringify is true, falls back to JSON.stringify for unrecognized errors.
 ```ts
 extractErrorMessage(42, true)
 // => '42'
+```
+
+## Related Types
+
+### `ExtractErrorMessageOptions`
+
+Options of extractErrorMessage.
+
+```ts
+interface ExtractErrorMessageOptions {
+  fallback?: string | boolean;
+  withName?: boolean;
+}
 ```
 
 ## Source

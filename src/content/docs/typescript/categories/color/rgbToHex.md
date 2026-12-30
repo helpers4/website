@@ -3,7 +3,7 @@ title: "rgbToHex"
 sidebar:
   label: "rgbToHex"
 description: "Converts an RGB(A) color into a hex color string."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Converts an RGB(A) color into a hex color string.
@@ -33,7 +33,7 @@ rgbToHex(color: RgbColor): string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `color` | `RgbColor` | The color to convert\. \`a\` defaults to 1 \(opaque\) when omitted\. |
+| `color` | `RgbColor` | The color to convert\. `a` defaults to 1 \(opaque\) when omitted\. |
 
 ## Returns
 

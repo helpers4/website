@@ -3,7 +3,7 @@ title: "equalsShallow"
 sidebar:
   label: "equalsShallow"
 description: "Positional, one-level (shallow) array equality."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Positional, one-level (shallow) array equality.

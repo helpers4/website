@@ -3,7 +3,7 @@ title: "equalsDeep"
 sidebar:
   label: "equalsDeep"
 description: "Recursive structural object equality."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Recursive structural object equality.
@@ -36,8 +36,8 @@ equalsDeep(objA: object | null | undefined, objB: object | null | undefined): bo
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `objA` | `object \| null \| undefined` | First value \(object, \`null\`, or \`undefined\`\)\. |
-| `objB` | `object \| null \| undefined` | Second value \(object, \`null\`, or \`undefined\`\)\. |
+| `objA` | `object \| null \| undefined` | First value \(object, `null`, or `undefined`\)\. |
+| `objB` | `object \| null \| undefined` | Second value \(object, `null`, or `undefined`\)\. |
 
 ## Returns
 

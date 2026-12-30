@@ -3,7 +3,7 @@ title: "stringifyLines"
 sidebar:
   label: "stringifyLines"
 description: "Serializes values as newline-delimited JSON — one compact JSON value per line, each followed by `\\n`."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Serializes values as newline-delimited JSON — one compact JSON value per line, each followed
@@ -47,7 +47,7 @@ stringifyLines(values: readonly unknown[], formatting?: "canonical"): string
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `values` | `readonly unknown[]` | The values to write, one per line |
-| `formatting` | `"canonical"` | \`'canonical'\` for canonical JSON lines; compact JSON by default *(optional)* |
+| `formatting` | `"canonical"` | `'canonical'` for canonical JSON lines; compact JSON by default *(optional)* |
 
 ## Returns
 

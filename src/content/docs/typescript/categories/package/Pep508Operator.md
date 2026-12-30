@@ -3,7 +3,7 @@ title: "Pep508Operator"
 sidebar:
   label: "Pep508Operator"
 description: "The operators of a PEP 440 version specifier, as PEP 508 requirements use them."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 The operators of a PEP 440 version specifier, as PEP 508 requirements use them.

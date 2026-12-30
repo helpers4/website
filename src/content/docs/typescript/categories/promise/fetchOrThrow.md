@@ -3,7 +3,7 @@ title: "fetchOrThrow"
 sidebar:
   label: "fetchOrThrow"
 description: "Wraps `fetch` so that a non-2xx response rejects with an HttpError."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Wraps `fetch` so that a non-2xx response rejects with an HttpError.
@@ -22,15 +22,15 @@ import { fetchOrThrow } from 'helpers4/promise';
 
 
 ```ts
-fetchOrThrow(input: RequestInfo | URL, init?: RequestInit): Promise<Response>
+fetchOrThrow(input: URL | RequestInfo, init?: RequestInit): Promise<Response>
 ```
 
 ## Parameters
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `input` | `RequestInfo \| URL` | URL or \`Request\` object passed to \`fetch\` |
-| `init` | `RequestInit` | Optional \`RequestInit\` options passed to \`fetch\` *(optional)* |
+| `input` | `URL \| RequestInfo` | URL or `Request` object passed to `fetch` |
+| `init` | `RequestInit` | Optional `RequestInit` options passed to `fetch` *(optional)* |
 
 ## Returns
 

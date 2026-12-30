@@ -3,7 +3,7 @@ title: "formatDuration"
 sidebar:
   label: "formatDuration"
 description: "Formats a duration in milliseconds as a compact human-readable string."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Formats a duration in milliseconds as a compact human-readable string.

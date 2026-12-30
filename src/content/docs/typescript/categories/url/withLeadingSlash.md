@@ -3,7 +3,7 @@ title: "withLeadingSlash"
 sidebar:
   label: "withLeadingSlash"
 description: "Adds a leading slash `/` to the given URL if it is not already present."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Adds a leading slash `/` to the given URL if it is not already present.
@@ -33,7 +33,7 @@ withLeadingSlash(url: string): string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `url` | `string` | The URL string to be processed\. Can be \`string\`, \`undefined\`, or \`null\`\. |
+| `url` | `string` | The URL string to be processed\. Can be `string`, `undefined`, or `null`\. |
 
 ## Returns
 

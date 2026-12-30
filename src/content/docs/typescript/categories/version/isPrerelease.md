@@ -3,7 +3,7 @@ title: "isPrerelease"
 sidebar:
   label: "isPrerelease"
 description: "Returns `true` when the version string has a prerelease suffix, according to the given `scheme`."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Returns `true` when the version string has a prerelease suffix, according to the given
@@ -51,8 +51,8 @@ isPrerelease(version: string, scheme?: VersionScheme): boolean
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `version` | `string` | A version string \(e\.g\. \`'2\.0\.0\-alpha\.1'\`, \`'1\.0\.0'\`, \`'1\.2\.3\_rc1'\`\)\. |
-| `scheme` | `VersionScheme` | Which version scheme to interpret \`version\` as\. Defaults to \`'semver'\`\. *(optional)* |
+| `version` | `string` | A version string \(e\.g\. `'2.0.0-alpha.1'`, `'1.0.0'`, `'1.2.3_rc1'`\)\. |
+| `scheme` | `VersionScheme` | Which version scheme to interpret `version` as\. Defaults to `'semver'`\. *(optional)* |
 
 ## Returns
 

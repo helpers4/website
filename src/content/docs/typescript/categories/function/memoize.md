@@ -3,7 +3,7 @@ title: "memoize"
 sidebar:
   label: "memoize"
 description: "Returns a memoized version of the function that caches results."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Returns a memoized version of the function that caches results.
@@ -35,7 +35,7 @@ memoize<A extends unknown[], R>(func: function, options?: MemoizeOptions): funct
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `func` | `function` | The function to memoize |
-| `options` | `MemoizeOptions` | Optional settings \(e\.g\. \`maxSize\` to cap memory usage\) *(optional)* |
+| `options` | `MemoizeOptions` | Optional settings \(e\.g\. `maxSize` to cap memory usage\) *(optional)* |
 
 ## Returns
 

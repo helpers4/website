@@ -3,7 +3,7 @@ title: "isWeekend"
 sidebar:
   label: "isWeekend"
 description: "Checks whether a date falls on a weekend day."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Checks whether a date falls on a weekend day.
@@ -37,7 +37,7 @@ isWeekend(date: DateLike, weekendDays: readonly WeekDay[]): boolean
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `date` | `DateLike` | The date to check |
-| `weekendDays` | `readonly WeekDay[]` | Override which days count as weekend \(default: \`\[0, 6\]\`\) |
+| `weekendDays` | `readonly WeekDay[]` | Override which days count as weekend \(default: `[0, 6]`\) |
 
 ## Returns
 

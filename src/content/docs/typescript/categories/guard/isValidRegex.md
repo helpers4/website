@@ -3,7 +3,7 @@ title: "isValidRegex"
 sidebar:
   label: "isValidRegex"
 description: "Checks if a string is a valid regex pattern."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Checks if a string is a valid regex pattern.

@@ -3,7 +3,7 @@ title: "paginate"
 sidebar:
   label: "paginate"
 description: "Collects every item of a paginated source by requesting pages one after the other, from page 1, until the source runs o…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Collects every item of a paginated source by requesting pages one after the other, from
@@ -37,7 +37,7 @@ paginate<T>(fetchPage: function, options: PaginateOptions): Promise<T[]>
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `fetchPage` | `function` | Returns the items of a page, given its 1\-based number, or \`null\` for no data |
+| `fetchPage` | `function` | Returns the items of a page, given its 1\-based number, or `null` for no data |
 | `options` | `PaginateOptions` | Page size, page limit and cancellation — see PaginateOptions |
 
 ## Returns

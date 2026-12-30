@@ -3,7 +3,7 @@ title: "listTimezones"
 sidebar:
   label: "listTimezones"
 description: "Returns the list of IANA timezone identifiers supported by the runtime."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Returns the list of IANA timezone identifiers supported by the runtime.

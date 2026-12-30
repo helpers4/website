@@ -3,7 +3,7 @@ title: "isOdd"
 sidebar:
   label: "isOdd"
 description: "Checks if a value is an odd integer."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Checks if a value is an odd integer.

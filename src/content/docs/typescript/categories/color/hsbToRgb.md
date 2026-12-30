@@ -3,7 +3,7 @@ title: "hsbToRgb"
 sidebar:
   label: "hsbToRgb"
 description: "Converts an HSB(A) color (also called HSV), as shown by design tool color pickers, into RGB(A)."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Converts an HSB(A) color (also called HSV), as shown by design tool color pickers, into
@@ -30,7 +30,7 @@ hsbToRgb(color: HsbColor): RgbColor
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `color` | `HsbColor` | The color to convert: \`h\` in degrees \(any value, wrapped into 0\-360\), \`s\`/\`b\`   in 0\-100, \`a\` defaults to 1 \(opaque\) when omitted\. |
+| `color` | `HsbColor` | The color to convert: `h` in degrees \(any value, wrapped into 0\-360\), `s`/`b`   in 0\-100, `a` defaults to 1 \(opaque\) when omitted\. |
 
 ## Returns
 

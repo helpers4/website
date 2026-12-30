@@ -3,7 +3,7 @@ title: "timeAgo"
 sidebar:
   label: "timeAgo"
 description: "Formats a date as a human-readable relative time string."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Formats a date as a human-readable relative time string.
@@ -34,7 +34,7 @@ timeAgo(date: DateLike, options: TimeAgoOptions): string | null
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `date` | `DateLike` | The date to describe relative to \`now\` |
+| `date` | `DateLike` | The date to describe relative to `now` |
 | `options` | `TimeAgoOptions` | Optional configuration \(reference date, locale, numeric style\) |
 
 ## Returns

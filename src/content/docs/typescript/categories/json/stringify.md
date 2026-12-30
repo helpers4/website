@@ -3,7 +3,7 @@ title: "stringify"
 sidebar:
   label: "stringify"
 description: "Serializes a value to JSON text — pretty-printed with 2 spaces by default, or canonical."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Serializes a value to JSON text — pretty-printed with 2 spaces by default, or canonical.
@@ -53,7 +53,7 @@ stringify(value: unknown, formatting: StringifyFormatting): string
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `value` | `unknown` | The value to serialize |
-| `formatting` | `StringifyFormatting` | \`\{ indent \}\` \(default \`\{ indent: 2 \}\`\) or \`'canonical'\` — see StringifyFormatting |
+| `formatting` | `StringifyFormatting` | `{ indent }` \(default `{ indent: 2 }`\) or `'canonical'` — see StringifyFormatting |
 
 ## Returns
 

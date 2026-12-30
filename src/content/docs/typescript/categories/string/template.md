@@ -3,7 +3,7 @@ title: "template"
 sidebar:
   label: "template"
 description: "Interpolates `{{key}}` placeholders in a template string with values from a data record."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Interpolates `{{key}}` placeholders in a template string with values from
@@ -33,7 +33,7 @@ template(str: string, data: Record<string, unknown>): string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `str` | `string` | The template string containing \`\{\{key\}\}\` placeholders\. |
+| `str` | `string` | The template string containing `{{key}}` placeholders\. |
 | `data` | `Record<string, unknown>` | A record mapping placeholder names to replacement values\. |
 
 ## Returns

@@ -3,7 +3,7 @@ title: "observeIntersection"
 sidebar:
   label: "observeIntersection"
 description: "Calls `callback` each time `element` enters or leaves the viewport (or `options.root`), with an `IntersectionObserver`…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Calls `callback` each time `element` enters or leaves the viewport (or `options.root`), with an
@@ -35,8 +35,8 @@ observeIntersection(element: Element, callback: function, options: ObserveInters
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `element` | `Element` | The element to observe |
-| `callback` | `function` | Receives the \`IntersectionObserverEntry\` of \`element\` \(\`entry\.isIntersecting\`, \`entry\.intersectionRatio\`, \.\.\.\) |
-| `options` | `ObserveIntersectionOptions` | \`root\`, \`rootMargin\` and \`threshold\`, as for \`IntersectionObserver\`, and a   \`signal\` to stop — see ObserveIntersectionOptions |
+| `callback` | `function` | Receives the `IntersectionObserverEntry` of `element` \(`entry.isIntersecting`, `entry.intersectionRatio`, \.\.\.\) |
+| `options` | `ObserveIntersectionOptions` | `root`, `rootMargin` and `threshold`, as for `IntersectionObserver`, and a   `signal` to stop — see ObserveIntersectionOptions |
 
 ## Returns
 
@@ -72,7 +72,7 @@ Options for observeIntersection: those of `IntersectionObserver`, and a signal.
 
 ```ts
 interface ObserveIntersectionOptions {
-  root?: Element | Document | null;
+  root?: Document | Element | null;
   rootMargin?: string;
   scrollMargin?: string;
   signal?: AbortSignalLike;

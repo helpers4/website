@@ -3,7 +3,7 @@ title: "hslToCss"
 sidebar:
   label: "hslToCss"
 description: "Formats an HSL(A) color as a CSS `hsl()` value, in the modern space-separated syntax."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Formats an HSL(A) color as a CSS `hsl()` value, in the modern space-separated syntax.
@@ -33,7 +33,7 @@ hslToCss(color: HslColor): string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `color` | `HslColor` | The color to format\. \`a\` defaults to 1 \(opaque\) when omitted\. |
+| `color` | `HslColor` | The color to format\. `a` defaults to 1 \(opaque\) when omitted\. |
 
 ## Returns
 

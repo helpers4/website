@@ -3,7 +3,7 @@ title: "mixColors"
 sidebar:
   label: "mixColors"
 description: "Mixes two colors in sRGB, as CSS `color-mix(in srgb, color P%, base)` does: `percent`% of `color` and the rest of `base…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Mixes two colors in sRGB, as CSS `color-mix(in srgb, color P%, base)` does: `percent`% of
@@ -34,7 +34,7 @@ mixColors(color: RgbColor, base: RgbColor, percent: number): RgbColor
 |-----------|------|-------------|
 | `color` | `RgbColor` | The color to mix in |
 | `base` | `RgbColor` | The color it is mixed into |
-| `percent` | `number` | Share of \`color\`, from 0 \(all \`base\`\) to 100 \(all \`color\`\); clamped\. Defaults to 50\. |
+| `percent` | `number` | Share of `color`, from 0 \(all `base`\) to 100 \(all `color`\); clamped\. Defaults to 50\. |
 
 ## Returns
 

@@ -3,7 +3,7 @@ title: "compare"
 sidebar:
   label: "compare"
 description: "Compares two version strings, according to the given `scheme`."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Compares two version strings, according to the given `scheme`.
@@ -63,7 +63,7 @@ compare(version1: string, version2: string, scheme: VersionScheme): number
 |-----------|------|-------------|
 | `version1` | `string` | First version string |
 | `version2` | `string` | Second version string |
-| `scheme` | `VersionScheme` | Which version scheme to compare \`version1\`/\`version2\` as\. Defaults to \`'semver'\`\. |
+| `scheme` | `VersionScheme` | Which version scheme to compare `version1`/`version2` as\. Defaults to `'semver'`\. |
 
 ## Returns
 

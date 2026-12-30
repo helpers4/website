@@ -3,7 +3,7 @@ title: "stringifyDependencies"
 sidebar:
   label: "stringifyDependencies"
 description: "Writes dependency groups back as a field value, the inverse of parseDependencies;"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Writes dependency groups back as a field value, the inverse of parseDependencies; the
@@ -42,7 +42,7 @@ stringifyDependencies<Format extends keyof DependencyFormats>(groups: readonly D
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `groups` | `readonly DependencyGroup<DependencyOf<NoInfer<Format>>>[]` | The groups of alternatives, as returned by \`parseDependencies\` |
+| `groups` | `readonly DependencyGroup<DependencyOf<NoInfer<Format>>>[]` | The groups of alternatives, as returned by `parseDependencies` |
 | `format` | `Format` | How to write the field |
 
 ## Returns

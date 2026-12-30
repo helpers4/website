@@ -3,7 +3,7 @@ title: "reflectAttribute"
 sidebar:
   label: "reflectAttribute"
 description: "Defines a property on `element` that is backed by an HTML attribute — what a custom element needs for `<my-card heading…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Defines a property on `element` that is backed by an HTML attribute — what a custom element
@@ -36,7 +36,7 @@ reflectAttribute(element: Element, property: string, options: ReflectAttributeOp
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `element` | `Element` | The element that gets the property |
-| `property` | `string` | The property name, e\.g\. \`'heading'\` |
+| `property` | `string` | The property name, e\.g\. `'heading'` |
 | `options` | `ReflectAttributeOptions` | Type, attribute name and default — see ReflectAttributeOptions |
 
 ## Returns

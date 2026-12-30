@@ -3,7 +3,7 @@ title: "createSemaphore"
 sidebar:
   label: "createSemaphore"
 description: "Creates a semaphore limiting concurrent access to `permits` holders at a time, queueing excess `acquire()` callers in F…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Creates a semaphore limiting concurrent access to `permits` holders at a time, queueing
@@ -38,7 +38,7 @@ createSemaphore(permits: number): Semaphore
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `permits` | `number` | Maximum number of concurrent holders\. Must be \`>= 1\` \(\`Infinity\` is   accepted, for an effectively uncapped semaphore\); a non\-integer is floored \(\`2\.9\`   behaves as \`2\`\)\. |
+| `permits` | `number` | Maximum number of concurrent holders\. Must be `>= 1` \(`Infinity` is   accepted, for an effectively uncapped semaphore\); a non\-integer is floored \(`2.9`   behaves as `2`\)\. |
 
 ## Returns
 

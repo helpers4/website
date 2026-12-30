@@ -3,7 +3,7 @@ title: "capitalize"
 sidebar:
   label: "capitalize"
 description: "Capitalizes the first letter of a string."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Capitalizes the first letter of a string.

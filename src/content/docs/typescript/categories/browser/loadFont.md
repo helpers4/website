@@ -3,7 +3,7 @@ title: "loadFont"
 sidebar:
   label: "loadFont"
 description: "Loads a font and registers it in `document.fonts`, so CSS and canvas can use `family` right away."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Loads a font and registers it in `document.fonts`, so CSS and canvas can use `family` right
@@ -33,9 +33,9 @@ loadFont(family: string, source: string | BufferSource, descriptors?: FontFaceDe
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `family` | `string` | The family name CSS will use, e\.g\. \`'Inter'\` |
+| `family` | `string` | The family name CSS will use, e\.g\. `'Inter'` |
 | `source` | `string \| BufferSource` | The font URL, or its bytes |
-| `descriptors` | `FontFaceDescriptors` | \`weight\`, \`style\`, \`unicodeRange\`, \.\.\. as in a CSS \`@font\-face\` rule *(optional)* |
+| `descriptors` | `FontFaceDescriptors` | `weight`, `style`, `unicodeRange`, \.\.\. as in a CSS `@font-face` rule *(optional)* |
 
 ## Returns
 

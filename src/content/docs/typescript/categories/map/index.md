@@ -19,7 +19,7 @@ Utility functions for working with map operations.
 | [`findValue`](./findvalue/) | Returns the first value of a Map whose entry satisfies the predicate, in insertion order\. |
 | `forEach` | <span class="badge badge--secondary">native JS</span> `Map.prototype.forEach((value, key, map) => ...)` *(ES2015)* |
 | `groupBy` | <span class="badge badge--secondary">native JS</span> `Map.groupBy(map.entries(), ([k, v]) => groupFn(v, k))` *(ES2024)* |
-| [`hasValue`](./hasvalue/) | Checks whether a value exists anywhere in a Map \(\`Map\.prototype\.has\` checks keys, not values\)\. |
+| [`hasValue`](./hasvalue/) | Checks whether a value exists anywhere in a Map \(`Map.prototype.has` checks keys, not values\)\. |
 | `hasValue` | <span class="badge badge--secondary">native JS</span> `map.values().some(v => Object.is(v, value))` *(ES2025 (Iterator Helpers))* |
 | [`mapKeys`](./mapkeys/) | Creates a new Map with the same values but with each key transformed by a function\. |
 | [`mapValues`](./mapvalues/) | Creates a new Map with the same keys but with each value transformed by a function\. |

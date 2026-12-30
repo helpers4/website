@@ -3,7 +3,7 @@ title: "isValid"
 sidebar:
   label: "isValid"
 description: "Whether `version` is a valid version in the given `scheme`."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Whether `version` is a valid version in the given `scheme`. Never throws: any input that is
@@ -42,8 +42,8 @@ isValid(version: unknown, scheme: VersionScheme, options: IsValidOptions): boole
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `version` | `unknown` | The value to check |
-| `scheme` | `VersionScheme` | Which version scheme to validate against\. Defaults to \`'semver'\`\. |
-| `options` | `IsValidOptions` | The treatment of a leading \`v\` — see IsValidOptions |
+| `scheme` | `VersionScheme` | Which version scheme to validate against\. Defaults to `'semver'`\. |
+| `options` | `IsValidOptions` | The treatment of a leading `v` — see IsValidOptions |
 
 ## Returns
 

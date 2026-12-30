@@ -3,7 +3,7 @@ title: "unorderedPairKey"
 sidebar:
   label: "unorderedPairKey"
 description: "Builds a canonical, order-independent key for an unordered pair of strings — the same result for `(a, b)` and `(b, a)`."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Builds a canonical, order-independent key for an unordered pair of strings — the same result
@@ -33,7 +33,7 @@ unorderedPairKey(a: string, b: string, separator: string): string
 |-----------|------|-------------|
 | `a` | `string` | The first string |
 | `b` | `string` | The second string |
-| `separator` | `string` | Joins the two strings in the key\. Defaults to \`'\|'\` — pick a separator that cannot appear inside \`a\`/\`b\` themselves, or two distinct pairs could collide on the same key\. |
+| `separator` | `string` | Joins the two strings in the key\. Defaults to `'\|'` — pick a separator that cannot appear inside `a`/`b` themselves, or two distinct pairs could collide on the same key\. |
 
 ## Returns
 

@@ -3,7 +3,7 @@ title: "roundedRectPath"
 sidebar:
   label: "roundedRectPath"
 description: "The path of a rectangle with a radius per corner, as SVG path data."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 The path of a rectangle with a radius per corner, as SVG path data. Each radius is clamped to
@@ -31,7 +31,7 @@ roundedRectPath(rect: Rect, radius: number | readonly [number, number, number, n
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `rect` | `Rect` | The rectangle |
-| `radius` | `number \| readonly [number, number, number, number]` | One radius for the four corners, or \`\[topLeft, topRight, bottomRight, bottomLeft\]\` as in CSS \`border\-radius\`\. Negative radii count as \`0\` |
+| `radius` | `number \| readonly [number, number, number, number]` | One radius for the four corners, or `[topLeft, topRight, bottomRight, bottomLeft]` as in CSS `border-radius`\. Negative radii count as `0` |
 
 ## Returns
 

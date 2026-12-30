@@ -3,7 +3,7 @@ title: "update"
 sidebar:
   label: "update"
 description: "Updates the value at a path by applying a function to its current value, creating intermediate objects as needed."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Updates the value at a path by applying a function to its current value,
@@ -36,8 +36,8 @@ update<T extends object, P extends string | readonly PropertyKey[], V extends un
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `obj` | `T` | The object to mutate |
-| `path` | `P` | Dot/bracket\-notation string literal or explicit \`PropertyKey\[\]\` |
-| `updater` | `function` | Called with the current value \(\`undefined\` if the path is   absent\); its return value is written back at the path |
+| `path` | `P` | Dot/bracket\-notation string literal or explicit `PropertyKey[]` |
+| `updater` | `function` | Called with the current value \(`undefined` if the path is   absent\); its return value is written back at the path |
 
 ## Returns
 

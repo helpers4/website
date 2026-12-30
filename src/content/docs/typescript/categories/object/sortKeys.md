@@ -3,7 +3,7 @@ title: "sortKeys"
 sidebar:
   label: "sortKeys"
 description: "Creates a new object with the same entries as the input, but with its own keys sorted."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Creates a new object with the same entries as the input, but with its own keys sorted.
@@ -37,7 +37,7 @@ sortKeys<T extends Record<string, unknown>>(obj: T, compareFn?: function): T
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `obj` | `T` | The object whose keys to sort |
-| `compareFn` | `function` | Optional custom comparator, passed directly to \`Array\.prototype\.sort\` *(optional)* |
+| `compareFn` | `function` | Optional custom comparator, passed directly to `Array.prototype.sort` *(optional)* |
 
 ## Returns
 

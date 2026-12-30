@@ -3,7 +3,7 @@ title: "formatPath"
 sidebar:
   label: "formatPath"
 description: "Writes path commands back as SVG path data: letters and numbers separated by single spaces, numbers rounded to `precisi…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Writes path commands back as SVG path data: letters and numbers separated by single spaces,
@@ -31,7 +31,7 @@ formatPath(commands: readonly PathCommand[], precision: number): string
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `commands` | `readonly PathCommand[]` | The commands, as parsePath returns them |
-| `precision` | `number` | Decimals kept per number\. Defaults to \`6\` |
+| `precision` | `number` | Decimals kept per number\. Defaults to `6` |
 
 ## Returns
 

@@ -3,7 +3,7 @@ title: "createSortByBooleanFn"
 sidebar:
   label: "createSortByBooleanFn"
 description: "Creates a sort function for objects by a boolean property."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Creates a sort function for objects by a boolean property.
@@ -33,7 +33,7 @@ createSortByBooleanFn<T extends object>(property: keyof T, trueFirst: boolean): 
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `property` | `keyof T` | The property to sort by\. |
-| `trueFirst` | `boolean` | Whether \`true\` values sort before \`false\` values \(default: \`true\`\)\. |
+| `trueFirst` | `boolean` | Whether `true` values sort before `false` values \(default: `true`\)\. |
 
 ## Returns
 

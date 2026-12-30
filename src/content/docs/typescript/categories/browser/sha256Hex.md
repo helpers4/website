@@ -3,7 +3,7 @@ title: "sha256Hex"
 sidebar:
   label: "sha256Hex"
 description: "The SHA-256 digest of some data as a hexadecimal string, optionally cut short: a compact content key, not a security ch…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 The SHA-256 digest of some data as a hexadecimal string, optionally cut short: a compact
@@ -33,7 +33,7 @@ sha256Hex(data: BufferSource, length: number): Promise<string>
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `data` | `BufferSource` | The data to hash |
-| `length` | `number` | How many hex digits to keep, from \`1\` to \`64\`\. Defaults to \`16\` |
+| `length` | `number` | How many hex digits to keep, from `1` to `64`\. Defaults to `16` |
 
 ## Returns
 

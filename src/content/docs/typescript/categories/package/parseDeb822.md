@@ -3,7 +3,7 @@ title: "parseDeb822"
 sidebar:
   label: "parseDeb822"
 description: "Parses a deb822 document, the format of Debian `Packages`, `Sources` and `Release` indexes, `control` and `.dsc` and `.…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Parses a deb822 document, the format of Debian `Packages`, `Sources` and `Release` indexes,
@@ -53,8 +53,8 @@ parseDeb822(text: string, options: Deb822Options): Deb822Stanza[]
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `text` | `string` | The document, with \`\\n\` or \`\\r\\n\` line endings |
-| `options` | `Deb822Options` | \`\{ strict \}\`, see Deb822Options |
+| `text` | `string` | The document, with `\\n` or `\\r\\n` line endings |
+| `options` | `Deb822Options` | `{ strict }`, see Deb822Options |
 
 ## Returns
 

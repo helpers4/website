@@ -3,7 +3,7 @@ title: "interpolate"
 sidebar:
   label: "interpolate"
 description: "Blends two values of the same shape: every number goes from its value in `from` (`t = 0`) to its value in `to` (`t = 1`…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Blends two values of the same shape: every number goes from its value in `from` (`t = 0`) to
@@ -33,8 +33,8 @@ interpolate<T extends Interpolatable>(from: T, to: T, t: number): Interpolated<T
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `from` | `T` | The value at \`t = 0\` |
-| `to` | `T` | The value at \`t = 1\`, with the same shape |
+| `from` | `T` | The value at `t = 0` |
+| `to` | `T` | The value at `t = 1`, with the same shape |
 | `t` | `number` | The progress, usually the output of an easing |
 
 ## Returns

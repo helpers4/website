@@ -3,7 +3,7 @@ title: "overlaps"
 sidebar:
   label: "overlaps"
 description: "Checks whether two date ranges overlap."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Checks whether two date ranges overlap.

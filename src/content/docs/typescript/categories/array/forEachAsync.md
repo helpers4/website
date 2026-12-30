@@ -3,7 +3,7 @@ title: "forEachAsync"
 sidebar:
   label: "forEachAsync"
 description: "The async counterpart to `Array.prototype.forEach`: runs `fn` for every item for its side effects, discarding any retur…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 The async counterpart to `Array.prototype.forEach`: runs `fn` for every item for its
@@ -33,8 +33,8 @@ forEachAsync<T>(array: readonly T[], fn: function, options?: number | AsyncArray
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `array` | `readonly T[]` | The array to iterate |
-| `fn` | `function` | Async \(or sync\) function called with \`\(item, index\)\` |
-| `options` | `number \| AsyncArrayOptions` | Maximum number of concurrent calls \(defaults to unlimited\), or the options   with a \`signal\` to stop — see AsyncArrayOptions *(optional)* |
+| `fn` | `function` | Async \(or sync\) function called with `(item, index)` |
+| `options` | `number \| AsyncArrayOptions` | Maximum number of concurrent calls \(defaults to unlimited\), or the options   with a `signal` to stop — see AsyncArrayOptions *(optional)* |
 
 ## Returns
 

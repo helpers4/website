@@ -3,7 +3,7 @@ title: "fromBase64"
 sidebar:
   label: "fromBase64"
 description: "Decodes Base64 text."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Decodes Base64 text. Both alphabets are accepted (`+/` and the URL-safe `-_`) and the `=`
@@ -31,7 +31,7 @@ fromBase64(text: string, options: FromBase64Options & object): Uint8Array
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `text` | `string` | The Base64 text, without whitespace |
-| `options` | `FromBase64Options & object` | \`\{ output: 'bytes' \}\` to get a \`Uint8Array\` instead of a string |
+| `options` | `FromBase64Options & object` | `{ output: 'bytes' }` to get a `Uint8Array` instead of a string |
 
 ## Returns
 

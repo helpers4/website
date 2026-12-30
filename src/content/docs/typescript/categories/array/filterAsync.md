@@ -3,7 +3,7 @@ title: "filterAsync"
 sidebar:
   label: "filterAsync"
 description: "The async counterpart to `Array.prototype.filter`: runs `predicate` for every item and resolves to the items whose pred…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 The async counterpart to `Array.prototype.filter`: runs `predicate` for every item and
@@ -35,8 +35,8 @@ filterAsync<T>(array: readonly T[], predicate: function, options?: number | Asyn
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `array` | `readonly T[]` | The array to filter |
-| `predicate` | `function` | Async \(or sync\) predicate called with \`\(item, index\)\` |
-| `options` | `number \| AsyncArrayOptions` | Maximum number of concurrent predicate calls \(defaults to unlimited\), or the options   with a \`signal\` to stop — see AsyncArrayOptions *(optional)* |
+| `predicate` | `function` | Async \(or sync\) predicate called with `(item, index)` |
+| `options` | `number \| AsyncArrayOptions` | Maximum number of concurrent predicate calls \(defaults to unlimited\), or the options   with a `signal` to stop — see AsyncArrayOptions *(optional)* |
 
 ## Returns
 

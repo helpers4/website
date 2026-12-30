@@ -3,7 +3,7 @@ title: "withoutTrailingSlash"
 sidebar:
   label: "withoutTrailingSlash"
 description: "Removes the trailing slash `/` from the given URL if it is present."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Removes the trailing slash `/` from the given URL if it is present.
@@ -33,7 +33,7 @@ withoutTrailingSlash(url: string): string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `url` | `string` | The URL string to be processed\. Can be \`string\`, \`undefined\`, or \`null\`\. |
+| `url` | `string` | The URL string to be processed\. Can be `string`, `undefined`, or `null`\. |
 
 ## Returns
 

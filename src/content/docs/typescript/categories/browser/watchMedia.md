@@ -3,7 +3,7 @@ title: "watchMedia"
 sidebar:
   label: "watchMedia"
 description: "Calls `listener` each time a CSS media query starts or stops matching."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Calls `listener` each time a CSS media query starts or stops matching.
@@ -32,7 +32,7 @@ watchMedia(query: string, listener: function, options: WatchMediaOptions): funct
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `query` | `string` | A media query, e\.g\. \`'\(prefers\-reduced\-motion: reduce\)'\` |
+| `query` | `string` | A media query, e\.g\. `'(prefers-reduced-motion: reduce)'` |
 | `listener` | `function` | Receives whether the query matches after the change |
 | `options` | `WatchMediaOptions` | Cancellation — see WatchMediaOptions |
 

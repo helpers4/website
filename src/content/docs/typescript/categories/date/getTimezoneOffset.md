@@ -3,7 +3,7 @@ title: "getTimezoneOffset"
 sidebar:
   label: "getTimezoneOffset"
 description: "Returns the UTC offset **in minutes** for the given IANA timezone at a specific point in time."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Returns the UTC offset **in minutes** for the given IANA timezone
@@ -36,7 +36,7 @@ getTimezoneOffset(tz: string, date: DateLike): number | null
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `tz` | `string` | IANA timezone identifier \(e\.g\. \`'America/New\_York'\`\) |
+| `tz` | `string` | IANA timezone identifier \(e\.g\. `'America/New_York'`\) |
 | `date` | `DateLike` | Reference date \(defaults to now\) |
 
 ## Returns

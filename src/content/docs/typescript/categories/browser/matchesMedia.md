@@ -3,7 +3,7 @@ title: "matchesMedia"
 sidebar:
   label: "matchesMedia"
 description: "Whether the document currently matches a CSS media query."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Whether the document currently matches a CSS media query.
@@ -31,7 +31,7 @@ matchesMedia(query: string): boolean
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `query` | `string` | A media query, e\.g\. \`'\(min\-width: 600px\)'\` |
+| `query` | `string` | A media query, e\.g\. `'(min-width: 600px)'` |
 
 ## Returns
 

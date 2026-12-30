@@ -3,7 +3,7 @@ title: "findMap"
 sidebar:
   label: "findMap"
 description: "Returns the first non-`undefined` result of mapping `fn` over `array`, short-circuiting as soon as one is found."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Returns the first non-`undefined` result of mapping `fn` over `array`, short-circuiting as
@@ -34,7 +34,7 @@ findMap<T, R>(array: readonly T[] | null | undefined, fn: function): R | undefin
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `array` | `readonly T[] \| null \| undefined` | The array to search |
-| `fn` | `function` | Maps each item \(and its index\) to a result, or \`undefined\` to keep looking |
+| `fn` | `function` | Maps each item \(and its index\) to a result, or `undefined` to keep looking |
 
 ## Returns
 

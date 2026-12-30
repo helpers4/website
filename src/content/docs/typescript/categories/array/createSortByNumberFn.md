@@ -3,7 +3,7 @@ title: "createSortByNumberFn"
 sidebar:
   label: "createSortByNumberFn"
 description: "Creates a sort function for objects by number property."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Creates a sort function for objects by number property.
@@ -29,7 +29,7 @@ createSortByNumberFn<T extends object>(property?: keyof T): SortFn<T>
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `property` | `keyof T` | The property to sort by \(defaults to \`'value'\`\)\. Always pass an   explicit key when T does not have a \`'value'\` property — omitting it on such types   produces a no\-op comparator \(all elements compare equal\)\.   \`null\` and \`undefined\` sort last \(treated as \`\+Infinity\`\)\. Non\-numeric values   \(including booleans — \`Number\(true\) === 1\`, \`Number\(false\) === 0\`\) and \`NaN\` also   sort last\. *(optional)* |
+| `property` | `keyof T` | The property to sort by \(defaults to `'value'`\)\. Always pass an   explicit key when T does not have a `'value'` property — omitting it on such types   produces a no\-op comparator \(all elements compare equal\)\.   `null` and `undefined` sort last \(treated as `+Infinity`\)\. Non\-numeric values   \(including booleans — `Number(true) === 1`, `Number(false) === 0`\) and `NaN` also   sort last\. *(optional)* |
 
 ## Returns
 

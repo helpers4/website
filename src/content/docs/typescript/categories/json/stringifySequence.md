@@ -3,7 +3,7 @@ title: "stringifySequence"
 sidebar:
   label: "stringifySequence"
 description: "Serializes values as a JSON text sequence (RFC 7464, `application/json-seq`): each value is written as the ASCII record…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Serializes values as a JSON text sequence (RFC 7464, `application/json-seq`): each value is
@@ -46,7 +46,7 @@ stringifySequence(values: readonly unknown[], formatting?: "canonical"): string
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `values` | `readonly unknown[]` | The values to write, one per record |
-| `formatting` | `"canonical"` | \`'canonical'\` for canonical JSON records; compact JSON by default *(optional)* |
+| `formatting` | `"canonical"` | `'canonical'` for canonical JSON records; compact JSON by default *(optional)* |
 
 ## Returns
 

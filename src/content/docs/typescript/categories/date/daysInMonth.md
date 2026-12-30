@@ -3,7 +3,7 @@ title: "daysInMonth"
 sidebar:
   label: "daysInMonth"
 description: "Returns the number of days in the given month of the given year."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Returns the number of days in the given month of the given year.

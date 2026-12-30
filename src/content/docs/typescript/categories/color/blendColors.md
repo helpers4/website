@@ -3,7 +3,7 @@ title: "blendColors"
 sidebar:
   label: "blendColors"
 description: "Composites a source color over a backdrop with a blend mode, as the browser does for `mix-blend-mode` (W3C Compositing…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Composites a source color over a backdrop with a blend mode, as the browser does for
@@ -33,7 +33,7 @@ blendColors(backdrop: RgbColor, source: RgbColor, mode: BlendMode): RgbColor
 |-----------|------|-------------|
 | `backdrop` | `RgbColor` | The color underneath |
 | `source` | `RgbColor` | The color painted over it |
-| `mode` | `BlendMode` | The blend mode\. Defaults to \`'normal'\`, a plain alpha composite\. |
+| `mode` | `BlendMode` | The blend mode\. Defaults to `'normal'`, a plain alpha composite\. |
 
 ## Returns
 

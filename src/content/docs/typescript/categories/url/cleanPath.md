@@ -3,7 +3,7 @@ title: "cleanPath"
 sidebar:
   label: "cleanPath"
 description: "Clean an URL by removing duplicate slashes."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Clean an URL by removing duplicate slashes.
@@ -30,7 +30,7 @@ cleanPath(url: string | null | undefined): string | null | undefined
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `url` | `string \| null \| undefined` | The URL string to be processed\. Can be \`string\`, \`undefined\`, or \`null\`\. |
+| `url` | `string \| null \| undefined` | The URL string to be processed\. Can be `string`, `undefined`, or `null`\. |
 
 ## Returns
 

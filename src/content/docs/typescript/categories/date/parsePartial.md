@@ -3,7 +3,7 @@ title: "parsePartial"
 sidebar:
   label: "parsePartial"
 description: "Parses an ISO date that may only be known to the year or the month: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Parses an ISO date that may only be known to the year or the month: `YYYY`, `YYYY-MM` or
@@ -38,7 +38,7 @@ parsePartial(input: string): PartialDate | null
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `input` | `string` | A \`YYYY\`, \`YYYY\-MM\` or \`YYYY\-MM\-DD\` string |
+| `input` | `string` | A `YYYY`, `YYYY-MM` or `YYYY-MM-DD` string |
 
 ## Returns
 

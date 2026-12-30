@@ -3,7 +3,7 @@ title: "families"
 sidebar:
   label: "families"
 description: "Groups a raw, possibly compound license string into its coarse family set — e.g."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Groups a raw, possibly compound license string into its coarse family set — e.g.
@@ -37,7 +37,7 @@ families(raw: string): Set<string>
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `raw` | `string` | A raw license string, single \(\`"MIT"\`\) or compound \(\`"GPL\-3\.0\+ AND LGPL\-3\.0\+"\`\) |
+| `raw` | `string` | A raw license string, single \(`"MIT"`\) or compound \(`"GPL-3.0+ AND LGPL-3.0+"`\) |
 
 ## Returns
 

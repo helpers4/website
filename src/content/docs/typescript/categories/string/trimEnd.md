@@ -3,7 +3,7 @@ title: "trimEnd"
 sidebar:
   label: "trimEnd"
 description: "Trims trailing characters from a string, at a configurable level of aggressiveness (see TrimMode)."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Trims trailing characters from a string, at a configurable level of
@@ -37,7 +37,7 @@ trimEnd(input: string, mode?: TrimMode): string
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `input` | `string` | The string to trim\. |
-| `mode` | `TrimMode` | How aggressively to trim\. Defaults to \`'whitespace'\`\. *(optional)* |
+| `mode` | `TrimMode` | How aggressively to trim\. Defaults to `'whitespace'`\. *(optional)* |
 
 ## Returns
 

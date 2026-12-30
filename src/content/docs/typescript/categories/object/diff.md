@@ -3,7 +3,7 @@ title: "diff"
 sidebar:
   label: "diff"
 description: "Structural object diff."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Structural object diff.
@@ -44,8 +44,8 @@ diff(objA: object | null | undefined, objB: object | null | undefined, options: 
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `objA` | `object \| null \| undefined` | First value \(object, \`null\`, or \`undefined\`\)\. |
-| `objB` | `object \| null \| undefined` | Second value \(object, \`null\`, or \`undefined\`\)\. |
+| `objA` | `object \| null \| undefined` | First value \(object, `null`, or `undefined`\)\. |
+| `objB` | `object \| null \| undefined` | Second value \(object, `null`, or `undefined`\)\. |
 | `options` | `DiffOptions` | See DiffOptions\. |
 
 ## Returns

@@ -3,7 +3,7 @@ title: "excerpt"
 sidebar:
   label: "excerpt"
 description: "Derives a short, readable excerpt from a longer text — for a card/header/preview where a full paragraph doesn't fit."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Derives a short, readable excerpt from a longer text — for a card/header/preview where a full
@@ -38,8 +38,8 @@ excerpt(text: string, maxLength: number, ellipsis: string): string
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `text` | `string` | The text to excerpt\. Internal whitespace \(line breaks, repeated spaces\) is collapsed to single spaces before measuring length\. |
-| `maxLength` | `number` | Maximum length of the result, including \`ellipsis\` when one is appended\. |
-| `ellipsis` | `string` | Appended only when falling back to a word\-boundary cut \(a sentence\-boundary cut never needs one\)\. Defaults to \`'…'\`\. |
+| `maxLength` | `number` | Maximum length of the result, including `ellipsis` when one is appended\. |
+| `ellipsis` | `string` | Appended only when falling back to a word\-boundary cut \(a sentence\-boundary cut never needs one\)\. Defaults to `'…'`\. |
 
 ## Returns
 

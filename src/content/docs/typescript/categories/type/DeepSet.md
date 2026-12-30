@@ -3,7 +3,7 @@ title: "DeepSet"
 sidebar:
   label: "DeepSet"
 description: "Produces the type of `T` after replacing the value at `Path` with `V`."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Produces the type of `T` after replacing the value at `Path` with `V`.

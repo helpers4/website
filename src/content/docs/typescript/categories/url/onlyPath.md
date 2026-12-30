@@ -3,7 +3,7 @@ title: "onlyPath"
 sidebar:
   label: "onlyPath"
 description: "Extract only the path from an URI with optional query and fragments."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Extract only the path from an URI with optional query and fragments.
@@ -35,7 +35,7 @@ onlyPath(url: string): string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `url` | `string` | The URL string to be processed\. Can be \`string\`, \`undefined\`, or \`null\`\. |
+| `url` | `string` | The URL string to be processed\. Can be `string`, `undefined`, or `null`\. |
 
 ## Returns
 

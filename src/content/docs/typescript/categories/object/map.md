@@ -3,7 +3,7 @@ title: "map"
 sidebar:
   label: "map"
 description: "Transforms the values and/or keys of a plain object in a single pass."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Transforms the values and/or keys of a plain object in a single pass.
@@ -38,8 +38,8 @@ map<TObj extends Record<string, unknown>, TVal = indexedAccess, TKey extends Pro
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `obj` | `TObj \| null \| undefined` | The source object |
-| `mapValue` | `function` | Callback called with \`\(value, key\)\` for each entry\.   Defaults to identity\. *(optional)* |
-| `mapKey` | `function` | Callback called with \`\(key, value\)\` for each entry\.   Defaults to identity\. *(optional)* |
+| `mapValue` | `function` | Callback called with `(value, key)` for each entry\.   Defaults to identity\. *(optional)* |
+| `mapKey` | `function` | Callback called with `(key, value)` for each entry\.   Defaults to identity\. *(optional)* |
 
 ## Returns
 

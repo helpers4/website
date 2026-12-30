@@ -3,7 +3,7 @@ title: "observeResize"
 sidebar:
   label: "observeResize"
 description: "Calls `callback` each time the size of `element` changes, with a `ResizeObserver` dedicated to it."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Calls `callback` each time the size of `element` changes, with a `ResizeObserver` dedicated to
@@ -35,7 +35,7 @@ observeResize(element: Element, callback: function, options: ObserveResizeOption
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `element` | `Element` | The element to observe |
-| `callback` | `function` | Receives the \`ResizeObserverEntry\` of \`element\` |
+| `callback` | `function` | Receives the `ResizeObserverEntry` of `element` |
 | `options` | `ObserveResizeOptions` | Cancellation — see ObserveResizeOptions |
 
 ## Returns

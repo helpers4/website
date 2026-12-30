@@ -3,7 +3,7 @@ title: "deobfuscate"
 sidebar:
   label: "deobfuscate"
 description: "Reverses obfuscate."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Reverses obfuscate. Never throws: a token that `obfuscate` could not have produced

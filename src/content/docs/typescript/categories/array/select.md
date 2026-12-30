@@ -3,7 +3,7 @@ title: "select"
 sidebar:
   label: "select"
 description: "Filters and transforms an array in a single pass."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Filters and transforms an array in a single pass.

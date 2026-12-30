@@ -3,7 +3,7 @@ title: "set"
 sidebar:
   label: "set"
 description: "Sets a value in an object at the given path, creating intermediate objects as needed."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Sets a value in an object at the given path, creating intermediate objects as needed.
@@ -48,7 +48,7 @@ set<T extends object, P extends string | readonly PropertyKey[], V extends unkno
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `obj` | `T` | The object to mutate |
-| `path` | `P` | Dot/bracket\-notation string literal or explicit \`PropertyKey\[\]\` |
+| `path` | `P` | Dot/bracket\-notation string literal or explicit `PropertyKey[]` |
 | `value` | `V` | Value to assign at the path |
 
 ## Returns

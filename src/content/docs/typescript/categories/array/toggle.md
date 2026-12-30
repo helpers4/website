@@ -3,7 +3,7 @@ title: "toggle"
 sidebar:
   label: "toggle"
 description: "Returns a new array with `item` removed if present, or appended if absent — the common \"toggle a selection\" pattern."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Returns a new array with `item` removed if present, or appended if absent —
@@ -34,7 +34,7 @@ toggle<T>(array: readonly T[] | null | undefined, item: T, key?: function): T[]
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `array` | `readonly T[] \| null \| undefined` | The source array\. \`null\`/\`undefined\` are treated as empty\. |
+| `array` | `readonly T[] \| null \| undefined` | The source array\. `null`/`undefined` are treated as empty\. |
 | `item` | `T` | The item to add or remove |
 | `key` | `function` | Optional function deriving the identity to compare by *(optional)* |
 

@@ -3,7 +3,7 @@ title: "createCachedResolver"
 sidebar:
   label: "createCachedResolver"
 description: "Creates a lazy, cached resolver: `resolve(key)` computes and caches `compute(key)` the first time a given key is seen,…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Creates a lazy, cached resolver: `resolve(key)` computes and caches
@@ -45,7 +45,7 @@ createCachedResolver<K extends WeakKey, V>(compute: function, createCache: funct
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `compute` | `function` | Computes the value for a key not yet in the cache\. |
-| `createCache` | `function` | Produces a fresh, empty cache\. Defaults to \`\(\) => new Map\(\)\`\. Its \*initial\* call must return an instance not already claimed by another \`createCachedResolver\(\)\` call sharing the same factory — otherwise the two would silently share cache state, so this throws instead\. |
+| `createCache` | `function` | Produces a fresh, empty cache\. Defaults to `() => new Map()`\. Its \*initial\* call must return an instance not already claimed by another `createCachedResolver()` call sharing the same factory — otherwise the two would silently share cache state, so this throws instead\. |
 
 ## Returns
 

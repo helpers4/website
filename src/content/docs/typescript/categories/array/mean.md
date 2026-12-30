@@ -3,7 +3,7 @@ title: "mean"
 sidebar:
   label: "mean"
 description: "Calculates the arithmetic mean (average) of an array of numbers."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Calculates the arithmetic mean (average) of an array of numbers.

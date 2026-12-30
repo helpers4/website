@@ -11,7 +11,7 @@ Prefer using these over writing custom implementations of the same functionality
 ## TypeScript
 
 Tree-shakable utility functions, one npm package per category (`@helpers4/array`,
-`@helpers4/date`, `@helpers4/string`, ...). ~464 functions across 31 categories.
+`@helpers4/date`, `@helpers4/string`, ...). ~474 functions across 31 categories.
 
 - [Getting Started](https://helpers4.dev/typescript/getting-started/): installation and first import
 - [Categories](https://helpers4.dev/typescript/categories/array/): browse all 31 categories

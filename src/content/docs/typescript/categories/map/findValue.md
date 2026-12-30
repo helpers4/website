@@ -3,7 +3,7 @@ title: "findValue"
 sidebar:
   label: "findValue"
 description: "Returns the first value of a Map whose entry satisfies the predicate, in insertion order."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Returns the first value of a Map whose entry satisfies the predicate, in insertion order.

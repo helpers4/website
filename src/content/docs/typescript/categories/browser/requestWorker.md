@@ -3,13 +3,13 @@ title: "requestWorker"
 sidebar:
   label: "requestWorker"
 description: "Runs one job in a module worker: starts it, posts the request, relays its progress, resolves with its result and ends i…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Runs one job in a module worker: starts it, posts the request, relays its progress, resolves
 with its result and ends it, whatever the outcome (result, error, `error` event or abort).
-The worker answers with WorkerReply messages; a result can carry transferables by
-posting them as `postMessage(reply, transferList)`.
+The worker answers with WorkerReply messages, which answerWorkerRequests writes for
+you; by hand, a result can carry transferables with `postMessage(reply, transferList)`.
 
 Outside a browser (no `Worker`), a URL or a string rejects with a `TypeError`; a factory is
 called as it is.
@@ -35,7 +35,7 @@ requestWorker<Request, Result, Progress = never>(worker: string | URL | function
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `worker` | `string \| URL \| function` | The worker's URL, or a function that creates it \(needed for bundlers, which only   see \`new Worker\(new URL\('\./job\.js', import\.meta\.url\), \{ type: 'module' \}\)\` written in place\) |
+| `worker` | `string \| URL \| function` | The worker's URL, which can be on another origin \(see createModuleWorker\), or a function that creates it \(needed for bundlers, which only   see `new Worker(new URL('./job.js', import.meta.url), { type: 'module' })` written in place\) |
 | `request` | `Request` | The message to post |
 | `options` | `RequestWorkerOptions<Progress>` | Transferables, progress and cancellation — see RequestWorkerOptions |
 

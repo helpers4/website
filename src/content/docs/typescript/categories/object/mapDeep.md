@@ -3,7 +3,7 @@ title: "mapDeep"
 sidebar:
   label: "mapDeep"
 description: "Recursively transforms the keys and/or values of a plain object — the deep counterpart to map, which only transforms th…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Recursively transforms the keys and/or values of a plain object — the deep counterpart to
@@ -44,8 +44,8 @@ mapDeep<T>(obj: T, mapValue?: function, mapKey?: function): T
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `obj` | `T` | The value to transform \(typically an object, or an array of objects\) |
-| `mapValue` | `function` | Callback called with \`\(value, key\)\` for each entry's \(already\-recursed\) value\.   For array elements, \`key\` is the element's index as a string\. Defaults to identity\. *(optional)* |
-| `mapKey` | `function` | Callback called with \`\(key, value\)\` for each object entry\. Defaults to identity\. *(optional)* |
+| `mapValue` | `function` | Callback called with `(value, key)` for each entry's \(already\-recursed\) value\.   For array elements, `key` is the element's index as a string\. Defaults to identity\. *(optional)* |
+| `mapKey` | `function` | Callback called with `(key, value)` for each object entry\. Defaults to identity\. *(optional)* |
 
 ## Returns
 

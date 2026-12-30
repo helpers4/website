@@ -3,7 +3,7 @@ title: "parsePackageRepository"
 sidebar:
   label: "parsePackageRepository"
 description: "Parse the `repository` field from `package.json` into a structured object."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Parse the `repository` field from `package.json` into a structured object.
@@ -39,7 +39,7 @@ parsePackageRepository(repository: unknown): PackageRepository | undefined
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `repository` | `unknown` | The \`repository\` field value from \`package\.json\`\. |
+| `repository` | `unknown` | The `repository` field value from `package.json`\. |
 
 ## Returns
 

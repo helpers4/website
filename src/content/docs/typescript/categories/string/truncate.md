@@ -3,7 +3,7 @@ title: "truncate"
 sidebar:
   label: "truncate"
 description: "Truncates a string to `maxLength` characters, appending an ellipsis when cut."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Truncates a string to `maxLength` characters, appending an ellipsis when cut.
@@ -49,7 +49,7 @@ truncate(input: undefined, maxLength: number, ellipsis?: string): undefined
 |-----------|------|-------------|
 | `input` | `undefined` | The string to truncate\. |
 | `maxLength` | `number` | Maximum number of characters in the output \(including ellipsis\)\. |
-| `ellipsis` | `string` | Appended when the string is cut\. Defaults to \`'…'\`\. *(optional)* |
+| `ellipsis` | `string` | Appended when the string is cut\. Defaults to `'…'`\. *(optional)* |
 
 ## Returns
 

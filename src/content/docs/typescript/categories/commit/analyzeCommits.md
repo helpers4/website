@@ -3,7 +3,7 @@ title: "analyzeCommits"
 sidebar:
   label: "analyzeCommits"
 description: "Analyses a list of commits to suggest a semantic version bump."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Analyses a list of commits to suggest a semantic version bump.
@@ -39,7 +39,7 @@ analyzeCommits(commits: readonly AnalyzableCommit[]): CommitAnalysis
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `commits` | `readonly AnalyzableCommit[]` | Iterable of commits to analyse\. Only \`subject\` is required\. |
+| `commits` | `readonly AnalyzableCommit[]` | Iterable of commits to analyse\. Only `subject` is required\. |
 
 ## Returns
 

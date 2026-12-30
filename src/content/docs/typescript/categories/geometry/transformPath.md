@@ -3,7 +3,7 @@ title: "transformPath"
 sidebar:
   label: "transformPath"
 description: "Transforms SVG path data by a matrix."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Transforms SVG path data by a matrix. The result is written with absolute `M`, `L`, `C`, `Q`
@@ -33,7 +33,7 @@ transformPath(d: string, m: Matrix, precision: number): string
 |-----------|------|-------------|
 | `d` | `string` | The path data |
 | `m` | `Matrix` | The matrix, in the CSS/SVG layout |
-| `precision` | `number` | Decimals kept per number\. Defaults to \`6\` |
+| `precision` | `number` | Decimals kept per number\. Defaults to `6` |
 
 ## Returns
 

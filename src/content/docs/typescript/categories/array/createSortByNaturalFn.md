@@ -3,7 +3,7 @@ title: "createSortByNaturalFn"
 sidebar:
   label: "createSortByNaturalFn"
 description: "Creates a sort function for objects by one or more string properties using natural ordering."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Creates a sort function for objects by one or more string properties using
@@ -33,7 +33,7 @@ createSortByNaturalFn<T extends object>(property?: keyof T | readonly keyof T[],
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `property` | `keyof T \| readonly keyof T[]` | The property \(or ordered list of properties\) to sort by\.   Defaults to trying 'value', 'label', 'title', 'description' in that order\. *(optional)* |
-| `caseInsensitive` | `boolean` | Whether to ignore case \*\*and diacritics\*\* \(default: false\)\.   Uses \`Intl\.Collator \{ sensitivity: 'base' \}\`, which treats é, E, and e as equal\.   This differs from \`createSortByStringFn\(key, true\)\`, which only folds case and   still distinguishes accented characters \(é ≠ e\)\. |
+| `caseInsensitive` | `boolean` | Whether to ignore case \*\*and diacritics\*\* \(default: false\)\.   Uses `Intl.Collator { sensitivity: 'base' }`, which treats é, E, and e as equal\.   This differs from `createSortByStringFn(key, true)`, which only folds case and   still distinguishes accented characters \(é ≠ e\)\. |
 
 ## Returns
 

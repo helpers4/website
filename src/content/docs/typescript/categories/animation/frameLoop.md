@@ -3,7 +3,7 @@ title: "frameLoop"
 sidebar:
   label: "frameLoop"
 description: "Calls `onFrame` once per animation frame with the time elapsed since the start, until it returns `false` or the loop is…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Calls `onFrame` once per animation frame with the time elapsed since the start, until it
@@ -36,7 +36,7 @@ frameLoop(onFrame: function, options: FrameLoopOptions): FrameLoop
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `onFrame` | `function` | Receives the elapsed milliseconds; return \`false\` to stop |
+| `onFrame` | `function` | Receives the elapsed milliseconds; return `false` to stop |
 | `options` | `FrameLoopOptions` | Clock and cancellation — see FrameLoopOptions |
 
 ## Returns

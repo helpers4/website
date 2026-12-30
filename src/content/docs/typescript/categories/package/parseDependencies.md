@@ -3,7 +3,7 @@ title: "parseDependencies"
 sidebar:
   label: "parseDependencies"
 description: "Parses the value of a package dependency field (`Depends`, `Requires`, `depends`, ...) into a structure: groups of alte…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Parses the value of a package dependency field (`Depends`, `Requires`, `depends`, ...) into a
@@ -61,7 +61,7 @@ parseDependencies<Format extends keyof DependencyFormats>(field: string, format:
 |-----------|------|-------------|
 | `field` | `string` | The value of a dependency field |
 | `format` | `Format` | How the field is written |
-| `options` | `ParseDependenciesOptions<Format>` | The options of \`format\`, if it has any |
+| `options` | `ParseDependenciesOptions<Format>` | The options of `format`, if it has any |
 
 ## Returns
 

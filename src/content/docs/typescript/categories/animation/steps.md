@@ -3,7 +3,7 @@ title: "steps"
 sidebar:
   label: "steps"
 description: "Builds the easing function of CSS `steps(count, position)`: progress moves by jumps instead of continuously, for frame-…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Builds the easing function of CSS `steps(count, position)`: progress moves by jumps instead
@@ -33,8 +33,8 @@ steps(count: number, position: StepPosition): function
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `count` | `number` | Number of steps, a positive integer \(at least 2 with \`'jump\-none'\`\) |
-| `position` | `StepPosition` | Where the jumps happen — see StepPosition\. Defaults to \`'jump\-end'\`\. |
+| `count` | `number` | Number of steps, a positive integer \(at least 2 with `'jump-none'`\) |
+| `position` | `StepPosition` | Where the jumps happen — see StepPosition\. Defaults to `'jump-end'`\. |
 
 ## Returns
 

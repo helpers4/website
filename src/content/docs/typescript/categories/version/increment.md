@@ -3,7 +3,7 @@ title: "increment"
 sidebar:
   label: "increment"
 description: "Increments a version, according to the given `scheme`."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Increments a version, according to the given `scheme`.
@@ -52,7 +52,7 @@ increment(version: string, type: IncrementType, scheme?: VersionScheme): string
 |-----------|------|-------------|
 | `version` | `string` | The version to increment |
 | `type` | `IncrementType` | The increment type \('major', 'minor', 'patch'\) |
-| `scheme` | `VersionScheme` | Which version scheme to interpret \`version\` as\. Defaults to \`'semver'\`\. *(optional)* |
+| `scheme` | `VersionScheme` | Which version scheme to interpret `version` as\. Defaults to `'semver'`\. *(optional)* |
 
 ## Returns
 

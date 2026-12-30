@@ -3,7 +3,7 @@ title: "formatInTimezone"
 sidebar:
   label: "formatInTimezone"
 description: "Formats a date in a specific IANA timezone using `Intl.DateTimeFormat`."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Formats a date in a specific IANA timezone using `Intl.DateTimeFormat`.
@@ -32,7 +32,7 @@ formatInTimezone(date: DateLike, tz: string, options: FormatInTimezoneOptions): 
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `date` | `DateLike` | The date to format |
-| `tz` | `string` | IANA timezone identifier \(e\.g\. \`'Asia/Tokyo'\`\) |
+| `tz` | `string` | IANA timezone identifier \(e\.g\. `'Asia/Tokyo'`\) |
 | `options` | `FormatInTimezoneOptions` | Optional locale and format configuration |
 
 ## Returns

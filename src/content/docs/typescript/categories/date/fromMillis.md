@@ -3,7 +3,7 @@ title: "fromMillis"
 sidebar:
   label: "fromMillis"
 description: "Creates a `Date` from a timestamp in **milliseconds**."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Creates a `Date` from a timestamp in **milliseconds**.

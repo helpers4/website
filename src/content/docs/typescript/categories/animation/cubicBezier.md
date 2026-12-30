@@ -3,7 +3,7 @@ title: "cubicBezier"
 sidebar:
   label: "cubicBezier"
 description: "Builds the easing function of CSS `cubic-bezier(x1, y1, x2, y2)`: given the progress of time (`0` to `1`), it returns t…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Builds the easing function of CSS `cubic-bezier(x1, y1, x2, y2)`: given the progress of time
@@ -34,9 +34,9 @@ cubicBezier(x1: number, y1: number, x2: number, y2: number): function
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `x1` | `number` | x of the first control point, in \`\[0, 1\]\` |
+| `x1` | `number` | x of the first control point, in `[0, 1]` |
 | `y1` | `number` | y of the first control point |
-| `x2` | `number` | x of the second control point, in \`\[0, 1\]\` |
+| `x2` | `number` | x of the second control point, in `[0, 1]` |
 | `y2` | `number` | y of the second control point |
 
 ## Returns

@@ -3,7 +3,7 @@ title: "addMonths"
 sidebar:
   label: "addMonths"
 description: "Adds months to a date."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Adds months to a date.

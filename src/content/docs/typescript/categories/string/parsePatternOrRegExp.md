@@ -3,7 +3,7 @@ title: "parsePatternOrRegExp"
 sidebar:
   label: "parsePatternOrRegExp"
 description: "Reads a setting that is either a regular expression or a glob: `/source/flags` is a regular expression when every flag…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Reads a setting that is either a regular expression or a glob: `/source/flags` is a regular
@@ -32,7 +32,7 @@ parsePatternOrRegExp(pattern: string, options: MatchGlobOptions): RegExp
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `pattern` | `string` | A \`/source/flags\` regular expression or a glob |
+| `pattern` | `string` | A `/source/flags` regular expression or a glob |
 | `options` | `MatchGlobOptions` | How to read a glob — see MatchGlobOptions\. A regular expression keeps its own flags |
 
 ## Returns

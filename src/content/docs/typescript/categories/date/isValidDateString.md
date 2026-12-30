@@ -3,7 +3,7 @@ title: "isValidDateString"
 sidebar:
   label: "isValidDateString"
 description: "Checks whether a string can be parsed into a valid `Date`."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Checks whether a string can be parsed into a valid `Date`.

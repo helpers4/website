@@ -3,7 +3,7 @@ title: "isSameYear"
 sidebar:
   label: "isSameYear"
 description: "Checks if two dates are in the same year."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Checks if two dates are in the same year.

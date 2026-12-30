@@ -3,7 +3,7 @@ title: "defer"
 sidebar:
   label: "defer"
 description: "Runs an async function and guarantees that all deferred callbacks are executed afterwards, in LIFO order (last register…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Runs an async function and guarantees that all deferred callbacks are
@@ -34,7 +34,7 @@ defer<T>(fn: function): Promise<T>
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `fn` | `function` | An async function that receives a \`defer\` registration function\. |
+| `fn` | `function` | An async function that receives a `defer` registration function\. |
 
 ## Returns
 

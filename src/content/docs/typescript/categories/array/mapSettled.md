@@ -3,7 +3,7 @@ title: "mapSettled"
 sidebar:
   label: "mapSettled"
 description: "Like mapAsync, but never rejects: each item gets its own result, in the shape of `Promise.allSettled`, so one failure d…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Like mapAsync, but never rejects: each item gets its own result, in the shape of
@@ -35,8 +35,8 @@ mapSettled<T, R>(array: readonly T[], fn: function, options?: number | AsyncArra
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `array` | `readonly T[]` | The array to map over |
-| `fn` | `function` | Async \(or sync\) function called with \`\(item, index\)\`; a throw counts as a rejection |
-| `options` | `number \| AsyncArrayOptions` | Maximum number of concurrent calls \(defaults to unlimited\), or the options   with a \`signal\` to stop — see AsyncArrayOptions\. An abort is not an outcome: it   rejects the whole call with the signal's reason\. *(optional)* |
+| `fn` | `function` | Async \(or sync\) function called with `(item, index)`; a throw counts as a rejection |
+| `options` | `number \| AsyncArrayOptions` | Maximum number of concurrent calls \(defaults to unlimited\), or the options   with a `signal` to stop — see AsyncArrayOptions\. An abort is not an outcome: it   rejects the whole call with the signal's reason\. *(optional)* |
 
 ## Returns
 

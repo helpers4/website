@@ -3,7 +3,7 @@ title: "leadingSentence"
 sidebar:
   label: "leadingSentence"
 description: "Extracts the leading sentence from a string."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Extracts the leading sentence from a string.

@@ -3,7 +3,7 @@ title: "isBusinessDay"
 sidebar:
   label: "isBusinessDay"
 description: "Checks whether a date falls on a business day (i.e."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Checks whether a date falls on a business day (i.e. **not** a weekend day).
@@ -40,7 +40,7 @@ isBusinessDay(date: DateLike, weekendDays: readonly WeekDay[]): boolean
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `date` | `DateLike` | The date to check |
-| `weekendDays` | `readonly WeekDay[]` | Override which days count as weekend \(default: \`\[0, 6\]\`\) |
+| `weekendDays` | `readonly WeekDay[]` | Override which days count as weekend \(default: `[0, 6]`\) |
 
 ## Returns
 

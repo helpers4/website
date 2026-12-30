@@ -3,7 +3,7 @@ title: "parse"
 sidebar:
   label: "parse"
 description: "Parses a version string into its components, according to the given `scheme`."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Parses a version string into its components, according to the given `scheme`.
@@ -57,7 +57,7 @@ parse(version: string, scheme?: "semver"): ParsedSemVerVersion
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `version` | `string` | Version string to parse |
-| `scheme` | `"semver"` | Which version scheme to parse \`version\` as\. Defaults to \`'semver'\`\. *(optional)* |
+| `scheme` | `"semver"` | Which version scheme to parse `version` as\. Defaults to `'semver'`\. *(optional)* |
 
 ## Returns
 

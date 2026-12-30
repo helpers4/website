@@ -3,7 +3,7 @@ title: "isAsyncFunction"
 sidebar:
   label: "isAsyncFunction"
 description: "Checks if a value is an async function."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Checks if a value is an async function.

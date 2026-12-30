@@ -3,7 +3,7 @@ title: "percentile"
 sidebar:
   label: "percentile"
 description: "Calculates the p-th percentile of an array of numbers using linear interpolation between the closest ranks."
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Calculates the p-th percentile of an array of numbers using linear interpolation between
@@ -31,7 +31,7 @@ percentile(array: readonly number[], p: number): number
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `array` | `readonly number[]` | The array of numbers |
-| `p` | `number` | The percentile to compute, from \`0\` to \`100\` |
+| `p` | `number` | The percentile to compute, from `0` to `100` |
 
 ## Returns
 

@@ -3,7 +3,7 @@ title: "replaceOrAppend"
 sidebar:
   label: "replaceOrAppend"
 description: "Returns a new array with the first item matching `predicate` replaced by `item` — or `item` appended at the end if no m…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Returns a new array with the first item matching `predicate` replaced by
@@ -31,7 +31,7 @@ replaceOrAppend<T>(array: readonly T[] | null | undefined, item: T, predicate: f
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `array` | `readonly T[] \| null \| undefined` | The source array\. \`null\`/\`undefined\` are treated as empty\. |
+| `array` | `readonly T[] \| null \| undefined` | The source array\. `null`/`undefined` are treated as empty\. |
 | `item` | `T` | The replacement \(or new\) item |
 | `predicate` | `function` | Called with each existing item to find what to replace |
 

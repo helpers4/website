@@ -3,7 +3,7 @@ title: "unitToRgb"
 sidebar:
   label: "unitToRgb"
 description: "Converts a color whose channels are floats from `0` to `1` (as Figma, Sketch and Penpot store them) into an RgbColor, w…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Converts a color whose channels are floats from `0` to `1` (as Figma, Sketch and Penpot store
@@ -31,7 +31,7 @@ unitToRgb(color: RgbColor): RgbColor
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `color` | `RgbColor` | The color, with \`r\`, \`g\`, \`b\` from \`0\` to \`1\`\. \`a\` defaults to 1 \(opaque\) |
+| `color` | `RgbColor` | The color, with `r`, `g`, `b` from `0` to `1`\. `a` defaults to 1 \(opaque\) |
 
 ## Returns
 

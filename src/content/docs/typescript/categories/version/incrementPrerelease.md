@@ -3,7 +3,7 @@ title: "incrementPrerelease"
 sidebar:
   label: "incrementPrerelease"
 description: "Increments the prerelease portion of a version, according to the given `scheme` — the semantics `npm version prerelease…"
-version: "3.1.12"
+version: "3.1.13"
 ---
 
 Increments the prerelease portion of a version, according to the given `scheme` — the
@@ -60,8 +60,8 @@ incrementPrerelease(version: string, prereleaseId: string, scheme?: VersionSchem
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `version` | `string` | The version to increment |
-| `prereleaseId` | `string` | The prerelease type/identifier \(e\.g\. \`'alpha'\`, \`'beta'\`, \`'rc'\`\) |
-| `scheme` | `VersionScheme` | Which version scheme to interpret \`version\` as\. Defaults to \`'semver'\`\. *(optional)* |
+| `prereleaseId` | `string` | The prerelease type/identifier \(e\.g\. `'alpha'`, `'beta'`, `'rc'`\) |
+| `scheme` | `VersionScheme` | Which version scheme to interpret `version` as\. Defaults to `'semver'`\. *(optional)* |
 
 ## Returns
 
