@@ -22,7 +22,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["cache"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["cache"] }
 ```
 
 Import path: `helpers4::cache`.

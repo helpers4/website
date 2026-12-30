@@ -23,7 +23,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["hex"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["hex"] }
 ```
 
 ## Signature
@@ -53,4 +53,4 @@ assert_eq!(base32_encode(b""), "");
 
 ## Source
 
-[src/hex/base32_encode.rs](https://github.com/helpers4/rust/blob/v0.0.12/src/hex/base32_encode.rs#L26)
+[src/hex/base32_encode.rs](https://github.com/helpers4/rust/blob/v0.0.13/src/hex/base32_encode.rs#L26)

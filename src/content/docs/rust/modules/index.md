@@ -31,7 +31,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["string", "hex"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["string", "hex"] }
 ```
 
 ## Modules
@@ -41,10 +41,10 @@ helpers4 = { version = "0.0.12", default-features = false, features = ["string",
 | [`animation`](/rust/modules/animation/) | `animation` | Animation timing without a framework: `Easing` curves (the CSS keywords, `cubic-bezier()`, `steps()` and `linear()`, read from a CSS string or built directly), physical `Spring`s with their settling time, and `to_css_linear` to turn any curve into a CSS `linear()`. | 5 |
 | [`ansi`](/rust/modules/ansi/) | `ansi` | ANSI escape sequences: remove them from captured output and build styled text. | 5 |
 | [`array`](/rust/modules/array/) | `array` | Helpers for slices and `Vec`s that the standard library does not provide. | 16 |
-| [`bytes`](/rust/modules/bytes/) | `bytes` | Helpers for byte slices and sizes that the standard library does not provide. | 15 |
+| [`bytes`](/rust/modules/bytes/) | `bytes` | Helpers for byte slices and sizes that the standard library does not provide. | 17 |
 | [`cache`](/rust/modules/cache/) | `cache` | Caches and stores: entries that expire with a passed-in clock (`ExpiringMap`), and a capacity-bounded map that evicts by recency instead (`LruCache`). | 3 |
 | [`ci`](/rust/modules/ci/) | `ci` | Detecting CI environments and reporting pipeline status. | 7 |
-| [`color`](/rust/modules/color/) | `color` | Colors without a dependency: parsing, hex, CSS output, HSL, alpha, blending and WCAG contrast. | 12 |
+| [`color`](/rust/modules/color/) | `color` | Colors without a dependency: parsing, hex, CSS output, HSL, alpha, blending and WCAG contrast. | 14 |
 | [`commit`](/rust/modules/commit/) | `commit` | Conventional Commits: parse a message, decide the version bump, validate. | 6 |
 | [`date`](/rust/modules/date/) | `date` | Calendar dates without time zones: validation, ISO 8601 text, weekdays and day arithmetic. | 5 |
 | [`duration`](/rust/modules/duration/) | `duration` | Parsing and formatting of durations as short human-readable strings (`1h30m`). | 3 |
@@ -53,7 +53,7 @@ helpers4 = { version = "0.0.12", default-features = false, features = ["string",
 | [`fs`](/rust/modules/fs/) | `fs` | File-system helpers: safe writes, missing-file-as-`None`, listing and path checks. | 5 |
 | [`function`](/rust/modules/function/) | `function` | Helpers around functions: composition, memoization, retrying and rate limiting. | 6 |
 | [`future`](/rust/modules/future/) | `future` | Runtime-neutral helpers for `Future`s, built on the standard library only. | 5 |
-| [`geometry`](/rust/modules/geometry/) | `geometry` | 2D geometry in `f64`: `Point`, `Rect` and the affine `Matrix`, in the layout of CSS and SVG `matrix(a b c d e f)`. | 15 |
+| [`geometry`](/rust/modules/geometry/) | `geometry` | 2D geometry in `f64`: `Point`, `Rect` and the affine `Matrix`, in the layout of CSS and SVG `matrix(a b c d e f)`. | 16 |
 | [`hex`](/rust/modules/hex/) | `hex` | Byte/text encodings with typed errors: hexadecimal, and base64/base32 (RFC 4648). | 12 |
 | [`http`](/rust/modules/http/) | `http` | HTTP header value helpers on plain text: no dependency on an HTTP crate. | 1 |
 | [`id`](/rust/modules/id/) | `id` | Unique identifiers without the `uuid` or `ulid` crates: `Uuid` (v4 random, v7 sortable by time), `Ulid`, and short URL-safe ids over an `Alphabet`. | 8 |
@@ -67,12 +67,12 @@ helpers4 = { version = "0.0.12", default-features = false, features = ["string",
 | [`random`](/rust/modules/random/) | `random`, `random-entropy` | Randomness without a hidden global generator. | 8 |
 | [`secret`](/rust/modules/secret/) | `secret` | Keeping secrets out of logs: a wrapper that never prints its value, redaction, masking and credential detection. | 8 |
 | [`set`](/rust/modules/set/) | `set` | Helpers for `HashSet` that the standard library does not provide. | 7 |
-| [`string`](/rust/modules/string/) | `string`, `string-diacritics` | String manipulation and formatting helpers. | 26 |
+| [`string`](/rust/modules/string/) | `string`, `string-diacritics` | String manipulation, escaping and formatting helpers. | 30 |
 | [`time`](/rust/modules/time/) | `time` | Time helpers. | 3 |
-| [`url`](/rust/modules/url/) | `url` | URLs without a dependency: percent-encoding, query strings, a parser and reference resolution. | 8 |
+| [`url`](/rust/modules/url/) | `url` | URLs without a dependency: percent-encoding, query strings, a parser and reference resolution. | 9 |
 | [`validate`](/rust/modules/validate/) | `validate` | Shape checks for common user-facing formats: pragmatic subsets that catch real mistakes, not full grammars. | 3 |
 | [`version`](/rust/modules/version/) | `version` | Semantic Versioning 2.0.0: parsing, precedence, bumps and Cargo-style requirements. | 5 |
 
 Import through the module path (`helpers4::string::capitalize`): names can repeat across modules on purpose, so never glob-import a module.
 
-Documented version: **0.0.12**. Minimum supported Rust version: **1.85**.
+Documented version: **0.0.13**. Minimum supported Rust version: **1.85**.

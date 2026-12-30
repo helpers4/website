@@ -27,7 +27,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["color"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["color"] }
 ```
 
 ## Definition
@@ -265,6 +265,33 @@ use helpers4::color::Rgba;
 assert_eq!(Rgba::new(255, 51, 0, 255).to_unit(), [1.0, 0.2, 0.0, 1.0]);
 ```
 
+### `with_opacity`
+
+```rust
+pub fn with_opacity(self, opacity: f64) -> Self
+```
+
+The same color with another opacity, for instance the one a design file stores apart from
+a `#rrggbb` color. It replaces the alpha the color had.
+
+**Parameters**
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `opacity` | `f64` | From `0.0` (transparent) to `1.0` (opaque), clamped to that range (a `NaN` counts as `0.0`). |
+
+**Returns**
+
+`Self` — The color with that alpha.
+
+**Examples**
+
+```rust
+use helpers4::color::Rgba;
+
+assert_eq!(Rgba::new(255, 136, 0, 255).with_opacity(0.5), Rgba::new(255, 136, 0, 128));
+```
+
 ### `to_rgb`
 
 ```rust
@@ -359,4 +386,4 @@ pub enum ParseColorError {
 
 ## Source
 
-[src/color/rgba.rs](https://github.com/helpers4/rust/blob/v0.0.12/src/color/rgba.rs#L29)
+[src/color/rgba.rs](https://github.com/helpers4/rust/blob/v0.0.13/src/color/rgba.rs#L29)

@@ -24,7 +24,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["version"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["version"] }
 ```
 
 Import path: `helpers4::version`.

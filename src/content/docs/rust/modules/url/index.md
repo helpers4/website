@@ -11,6 +11,7 @@ URLs without a dependency: percent-encoding, query strings, a parser and referen
 `percent_encode` / `percent_decode` handle one component, `parse_query` / `build_query` turn a query
 string into pairs and back, `join_path` glues path pieces, and [`Url`](/rust/modules/url/url/) parses a whole URL (RFC 3986)
 and resolves relative references against it. Malformed input is an error, never a silent fix.
+[`is_safe`](/rust/modules/url/is_safe/) judges the scheme of an untrusted link, read as a browser reads it.
 
 ## Install
 
@@ -24,7 +25,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["url"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["url"] }
 ```
 
 Import path: `helpers4::url`.
@@ -34,6 +35,7 @@ Import path: `helpers4::url`.
 | Item | What it does |
 | --- | --- |
 | [`build_query`](/rust/modules/url/build_query/) | Builds a query string (`a=1&b=two`) from key-value pairs, percent-encoding both sides. |
+| [`is_safe`](/rust/modules/url/is_safe/) | Whether an untrusted link may be followed: its scheme is one of `schemes`, or it has none (a path, a query or an anchor, which stays on the scheme of the page). |
 | [`join_path`](/rust/modules/url/join_path/) | Joins two pieces of a URL or path with exactly one `/` between them. |
 | [`parse_query`](/rust/modules/url/parse_query/) | Parses a query string (`a=1&b=two`) into its key-value pairs, decoded, in order. |
 | [`Url`](/rust/modules/url/url/) | A parsed URL: `scheme://userinfo@host:port/path?query#fragment`. |

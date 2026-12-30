@@ -25,7 +25,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["commit"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["commit"] }
 ```
 
 ## Definition
@@ -53,4 +53,4 @@ assert!(Bump::Major > Bump::Minor && Bump::Minor > Bump::Patch && Bump::Patch > 
 
 ## Source
 
-[src/commit/bump_level.rs](https://github.com/helpers4/rust/blob/v0.0.12/src/commit/bump_level.rs#L17)
+[src/commit/bump_level.rs](https://github.com/helpers4/rust/blob/v0.0.13/src/commit/bump_level.rs#L17)

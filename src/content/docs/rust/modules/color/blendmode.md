@@ -26,7 +26,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["color"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["color"] }
 ```
 
 ## Definition
@@ -78,6 +78,36 @@ use helpers4::color::BlendMode;
 assert_eq!(BlendMode::default(), BlendMode::Normal);
 ```
 
+## Methods
+
+### `parse`
+
+```rust
+pub fn parse(css: &str) -> Option<Self>
+```
+
+Reads a CSS `mix-blend-mode` value, such as `"color-dodge"`.
+
+**Parameters**
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `css` | `&str` | The name. Case and surrounding whitespace are ignored. |
+
+**Returns**
+
+`Option<Self>` — The mode, or `None` for any other text. `plus-lighter` and `plus-darker` are no blend modes
+of the specification: they are compositing operators.
+
+**Examples**
+
+```rust
+use helpers4::color::BlendMode;
+
+assert_eq!(BlendMode::parse("color-dodge"), Some(BlendMode::ColorDodge));
+assert_eq!(BlendMode::parse("plus-lighter"), None);
+```
+
 ## Source
 
-[src/color/blend.rs](https://github.com/helpers4/rust/blob/v0.0.12/src/color/blend.rs#L21)
+[src/color/blend.rs](https://github.com/helpers4/rust/blob/v0.0.13/src/color/blend.rs#L21)

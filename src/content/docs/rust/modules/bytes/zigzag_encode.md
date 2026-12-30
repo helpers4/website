@@ -28,7 +28,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["bytes"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["bytes"] }
 ```
 
 ## Signature
@@ -60,4 +60,4 @@ assert_eq!(zigzag_encode(i64::MIN), u64::MAX);
 
 ## Source
 
-[src/bytes/zigzag_encode.rs](https://github.com/helpers4/rust/blob/v0.0.12/src/bytes/zigzag_encode.rs#L31)
+[src/bytes/zigzag_encode.rs](https://github.com/helpers4/rust/blob/v0.0.13/src/bytes/zigzag_encode.rs#L31)

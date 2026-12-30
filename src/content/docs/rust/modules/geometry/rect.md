@@ -24,7 +24,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["geometry"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["geometry"] }
 ```
 
 ## Definition
@@ -118,6 +118,35 @@ use helpers4::geometry::Rect;
 let group = [Rect::new(0.0, 0.0, 10.0, 10.0), Rect::new(20.0, 5.0, 10.0, 10.0)];
 assert_eq!(Rect::bounding(&group), Some(Rect::new(0.0, 0.0, 30.0, 15.0)));
 assert_eq!(Rect::bounding(&[]), None);
+```
+
+### `from_points`
+
+```rust
+pub fn from_points(points: impl IntoIterator<Item = Point>) -> Option<Self>
+```
+
+The smallest rectangle that contains all of `points`, e.g. the bounds of a polygon.
+
+**Parameters**
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `points` | `impl IntoIterator<Item = Point>` | The points. One with a `NaN` coordinate is nowhere, and is left out. |
+
+**Returns**
+
+`Option<Self>` — The bounding rectangle, without width or height when the points are aligned, or `None` for
+no point.
+
+**Examples**
+
+```rust
+use helpers4::geometry::{Point, Rect};
+
+let line = [Point::new(5.0, 1.0), Point::new(2.0, 7.0)];
+assert_eq!(Rect::from_points(line), Some(Rect::new(2.0, 1.0, 3.0, 6.0)));
+assert_eq!(Rect::from_points([]), None);
 ```
 
 ### `intersection`
@@ -262,4 +291,4 @@ assert_eq!(Rect::new(0.0, 1.0, 0.0, 2.0).bottom(), 3.0);
 
 ## Source
 
-[src/geometry/rect.rs](https://github.com/helpers4/rust/blob/v0.0.12/src/geometry/rect.rs#L19)
+[src/geometry/rect.rs](https://github.com/helpers4/rust/blob/v0.0.13/src/geometry/rect.rs#L19)

@@ -27,7 +27,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["url"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["url"] }
 ```
 
 ## Signature
@@ -81,4 +81,4 @@ pub enum PercentDecodeError {
 
 ## Source
 
-[src/url/percent_decode.rs](https://github.com/helpers4/rust/blob/v0.0.12/src/url/percent_decode.rs#L32)
+[src/url/percent_decode.rs](https://github.com/helpers4/rust/blob/v0.0.13/src/url/percent_decode.rs#L32)

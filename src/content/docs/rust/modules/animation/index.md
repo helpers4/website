@@ -25,7 +25,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["animation"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["animation"] }
 ```
 
 Import path: `helpers4::animation`.

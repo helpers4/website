@@ -23,7 +23,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["function"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["function"] }
 ```
 
 Import path: `helpers4::function`.

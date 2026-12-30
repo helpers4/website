@@ -27,7 +27,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["kiwi"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["kiwi"] }
 ```
 
 ## Definition
@@ -98,6 +98,132 @@ A field of an object.
 
 `Option<&Self>` — The field, or `None` when this is not an object or has no such field (a message omits its
 absent fields).
+
+### `get_mut`
+
+```rust
+pub fn get_mut(&mut self, name: &str) -> Option<&mut Self>
+```
+
+A field of an object, to change it in place.
+
+**Parameters**
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `name` | `&str` | The field name. |
+
+**Returns**
+
+`Option<&mut Self>` — The field, or `None` when this is not an object or has no such field.
+
+### `set`
+
+```rust
+pub fn set(&mut self, name: &str, value: Self) -> bool
+```
+
+Gives an object a field: replaces the value it has under that name, in place, or adds the
+field at the end.
+
+**Parameters**
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `name` | `&str` | The field name. |
+| `value` | `Self` | Its value. It is not checked against a schema. |
+
+**Returns**
+
+`bool` — `true` if the field was set, `false` when this is not an object: nothing is changed then.
+
+**Examples**
+
+```rust
+use helpers4::kiwi::Value;
+
+let mut node = Value::Object(vec![]);
+assert!(node.set("opacity", Value::Float(0.5)));
+assert_eq!(node.get("opacity"), Some(&Value::Float(0.5)));
+assert!(!Value::Uint(1).set("opacity", Value::Float(0.5)));
+```
+
+### `remove`
+
+```rust
+pub fn remove(&mut self, name: &str) -> Option<Self>
+```
+
+Takes a field out of an object.
+
+**Parameters**
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `name` | `&str` | The field name. |
+
+**Returns**
+
+`Option<Self>` — The value it had, or `None` when this is not an object or has no such field.
+
+### `get_path`
+
+```rust
+pub fn get_path(&self, path: &[&str]) -> Option<&Self>
+```
+
+A field deep inside nested objects: one [`get`](#get) after the other.
+
+**Parameters**
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `&[&str]` | The field names, outermost first. An empty path is the value itself. |
+
+**Returns**
+
+`Option<&Self>` — The field, or `None` as soon as one of them is missing.
+
+**Examples**
+
+```rust
+use helpers4::kiwi::Value;
+
+let size = Value::Object(vec![("x".into(), Value::Float(10.0))]);
+let node = Value::Object(vec![("size".into(), size)]);
+assert_eq!(node.get_path(&["size", "x"]).and_then(Value::as_f32), Some(10.0));
+assert_eq!(node.get_path(&["size", "z"]), None);
+```
+
+### `items`
+
+```rust
+pub fn items(&self, name: &str) -> &[Self]
+```
+
+The items of a list held by a field.
+
+**Parameters**
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `name` | `&str` | The field name. |
+
+**Returns**
+
+`&[Self]` — The items, or an empty slice when the field is missing or is no list, as a message omits
+its empty fields.
+
+**Examples**
+
+```rust
+use helpers4::kiwi::Value;
+
+let fills = Value::Array(vec![Value::Uint(1), Value::Uint(2)]);
+let node = Value::Object(vec![("fills".into(), fills)]);
+assert_eq!(node.items("fills").len(), 2);
+assert!(node.items("strokes").is_empty());
+```
 
 ### `as_str`
 
@@ -183,6 +309,29 @@ The value of a `float`.
 
 `Option<f32>` — The float, or `None` for any other value.
 
+### `as_f64`
+
+```rust
+pub fn as_f64(&self) -> Option<f64>
+```
+
+The value of any number that an `f64` holds exactly: a `float`, an `int`, a `uint` or a
+`byte`.
+
+**Returns**
+
+`Option<f64>` — The number, or `None` for any other value, `int64` and `uint64` included: they can be too
+large to be exact.
+
+**Examples**
+
+```rust
+use helpers4::kiwi::Value;
+
+assert_eq!(Value::Float(0.5).as_f64(), Some(0.5));
+assert_eq!(Value::Int(-3).as_f64(), Some(-3.0));
+```
+
 ### `as_bytes`
 
 ```rust
@@ -209,4 +358,4 @@ The items of an array.
 
 ## Source
 
-[src/kiwi/value.rs](https://github.com/helpers4/rust/blob/v0.0.12/src/kiwi/value.rs#L28)
+[src/kiwi/value.rs](https://github.com/helpers4/rust/blob/v0.0.13/src/kiwi/value.rs#L28)

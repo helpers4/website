@@ -34,7 +34,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["string"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["string"] }
 ```
 
 ## Signature
@@ -67,4 +67,4 @@ assert_eq!(parse_pattern("/src/*.ts/x"), Pattern::Glob("/src/*.ts/x".to_string()
 
 ## Source
 
-[src/string/parse_pattern.rs](https://github.com/helpers4/rust/blob/v0.0.12/src/string/parse_pattern.rs#L62)
+[src/string/parse_pattern.rs](https://github.com/helpers4/rust/blob/v0.0.13/src/string/parse_pattern.rs#L62)

@@ -23,7 +23,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["time"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["time"] }
 ```
 
 ## Signature
@@ -77,4 +77,4 @@ How far before the epoch the clock is.
 
 ## Source
 
-[src/time/unix_now.rs](https://github.com/helpers4/rust/blob/v0.0.12/src/time/unix_now.rs#L26)
+[src/time/unix_now.rs](https://github.com/helpers4/rust/blob/v0.0.13/src/time/unix_now.rs#L26)

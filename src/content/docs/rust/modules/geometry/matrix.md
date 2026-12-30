@@ -29,7 +29,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["geometry"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["geometry"] }
 ```
 
 ## Definition
@@ -109,6 +109,37 @@ let parent = Matrix::new(1.0, 0.0, 0.0, 1.0, 100.0, 50.0);
 let child = Matrix::new(2.0, 0.0, 0.0, 2.0, 0.0, 0.0);
 // A child layer's point, in the coordinates of the page
 assert_eq!(parent.multiply(child).apply(Point::new(1.0, 1.0)), Point::new(102.0, 52.0));
+```
+
+### `about`
+
+```rust
+pub fn about(self, origin: Point) -> Self
+```
+
+The same transformation around another point than the origin, which stays in place: CSS
+`transform-origin`. Use it to turn or flip a layer around its center, or to zoom at the
+pointer.
+
+**Parameters**
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `origin` | `Point` | The point to transform around. |
+
+**Returns**
+
+`Self` — The matrix that moves `origin` to `(0, 0)`, applies `self`, then moves it back.
+
+**Examples**
+
+```rust
+use helpers4::geometry::{Matrix, Point};
+
+let center = Point::new(50.0, 20.0);
+let flip = Matrix::scale(-1.0, 1.0).about(center);
+assert_eq!(flip.apply(center), center);
+assert_eq!(flip.apply(Point::new(0.0, 0.0)), Point::new(100.0, 0.0));
 ```
 
 ### `invert`
@@ -248,4 +279,4 @@ assert_eq!(flip.bounding_box(Rect::new(1.0, 0.0, 2.0, 3.0)), Rect::new(-6.0, 0.0
 
 ## Source
 
-[src/geometry/matrix.rs](https://github.com/helpers4/rust/blob/v0.0.12/src/geometry/matrix.rs#L28)
+[src/geometry/matrix.rs](https://github.com/helpers4/rust/blob/v0.0.13/src/geometry/matrix.rs#L28)

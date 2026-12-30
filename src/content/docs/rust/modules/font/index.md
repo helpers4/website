@@ -29,7 +29,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-helpers4 = { version = "0.0.12", default-features = false, features = ["font"] }
+helpers4 = { version = "0.0.13", default-features = false, features = ["font"] }
 ```
 
 Import path: `helpers4::font`.

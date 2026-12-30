@@ -1,4 +1,4 @@
-# helpers4 (Rust) — full reference, version 0.0.12
+# helpers4 (Rust) — full reference, version 0.0.13
 
 > Every public item of the `helpers4` crate with its signature, documentation and examples.
 > The examples are doctests that run in the crate's CI: treat them as verified usage.
@@ -1122,7 +1122,8 @@ Helpers for byte slices and sizes that the standard library does not provide.
 Reading integers at an offset without panicking, a `ByteReader` cursor for binary formats
 (fixed-size values, LEB128 varints, zigzag, NUL-terminated strings), a byte-slice search, a
 constant-time comparison, XOR, human-readable sizes (`1.5 KiB`) in both directions, and the
-media type of an image from its first bytes or of a file from its extension.
+media type of an image from its first bytes or of a file from its extension, the size of an image
+from its header, and reading a source with a limit.
 
 ### bytes::ByteReader
 
@@ -1628,6 +1629,39 @@ assert_eq!(format_size(5 * 1024 * 1024), "5 MiB");
 assert_eq!(format_size(1_048_575), "1 MiB");
 ```
 
+### bytes::image_size
+
+```rust
+pub fn image_size(bytes: &[u8]) -> Option<(u32, u32)>
+```
+
+Reads the size of a PNG, JPEG, GIF or WebP image from its header, without decoding it, for
+instance to reserve its place in a page or to refuse one that is too large.
+
+It is the size of the stored pixels: the orientation a camera writes in the EXIF data of a
+JPEG is not applied, so a photo to be shown turned by 90 degrees has its sides swapped. For
+an animation, it is the size of the whole canvas.
+
+The header is not to be trusted more than the file: a small file can announce a huge image.
+
+#### Arguments
+
+- `bytes` - The file, or its start. 30 bytes are enough but for a JPEG, whose size comes after
+  its metadata.
+
+#### Returns
+
+`(width, height)` in pixels, or `None` for another format, a truncated header or an empty image.
+
+#### Examples
+
+```rust
+use helpers4::bytes::image_size;
+
+assert_eq!(image_size(b"GIF89a\x20\x03\x58\x02"), Some((800, 600)));
+assert_eq!(image_size(b"hello"), None);
+```
+
 ### bytes::media_type_of
 
 ```rust
@@ -1722,6 +1756,42 @@ assert_eq!(parse_size("1.5 KiB"), Ok(1536));
 assert_eq!(parse_size("10MB"), Ok(10_000_000));
 assert_eq!(parse_size("512"), Ok(512));
 assert!(parse_size("ten").is_err());
+```
+
+### bytes::read_limited
+
+```rust
+pub fn read_limited(mut reader: impl Read, max: u64) -> Result<Vec<u8>>
+```
+
+Reads a source to its end, but fails once it gives more than `max` bytes: for an upload, a
+response or a compressed stream from someone else, whose real size is known only by reading it.
+
+`reader.take(max)` alone stops without a word, and leaves truncated data that looks complete.
+
+#### Arguments
+
+- `reader` - The source. Pass `&mut reader` to keep it.
+- `max` - The most bytes to accept.
+
+#### Returns
+
+Everything the source gave.
+
+#### Errors
+
+An error of kind `ErrorKind::FileTooLarge` when there are more than `max` bytes (one byte
+past the limit is read to know it), or the error of the source.
+
+#### Examples
+
+```rust
+use helpers4::bytes::read_limited;
+use std::io::ErrorKind;
+
+assert_eq!(read_limited(&b"hello"[..], 5)?, b"hello");
+let error = read_limited(std::io::repeat(0), 1000).unwrap_err();
+assert_eq!(error.kind(), ErrorKind::FileTooLarge);
 ```
 
 ### bytes::read_u16
@@ -2622,7 +2692,7 @@ The lower-case name of the status.
 Colors without a dependency: parsing, hex, CSS output, HSL, alpha, blending and WCAG contrast.
 
 `Rgb` is an 8-bit sRGB color that parses from `#rgb`, `#rrggbb`, `rgb(r, g, b)` or a basic CSS name;
-`Hsl` converts to and from it; `mix` blends two colors; `contrast_ratio` and `best_text_color` answer
+`Hsl` converts to and from it; `mix` blends two colors, and `gradient_color_at` reads a color scale; `contrast_ratio` and `best_text_color` answer
 "is this text readable on that background".
 
 ### color::best_text_color
@@ -2708,6 +2778,32 @@ use helpers4::color::BlendMode;
 assert_eq!(BlendMode::default(), BlendMode::Normal);
 ```
 
+#### BlendMode::parse
+
+```rust
+pub fn parse(css: &str) -> Option<Self>
+```
+
+Reads a CSS `mix-blend-mode` value, such as `"color-dodge"`.
+
+##### Arguments
+
+- `css` - The name. Case and surrounding whitespace are ignored.
+
+##### Returns
+
+The mode, or `None` for any other text. `plus-lighter` and `plus-darker` are no blend modes
+of the specification: they are compositing operators.
+
+##### Examples
+
+```rust
+use helpers4::color::BlendMode;
+
+assert_eq!(BlendMode::parse("color-dodge"), Some(BlendMode::ColorDodge));
+assert_eq!(BlendMode::parse("plus-lighter"), None);
+```
+
 ### color::blend
 
 ```rust
@@ -2772,6 +2868,63 @@ use helpers4::color::{contrast_ratio, Rgb};
 let ratio = contrast_ratio(Rgb::new(0, 0, 0), Rgb::new(255, 255, 255));
 assert!((ratio - 21.0).abs() < 1e-9);
 assert!(contrast_ratio(Rgb::parse("#767676")?, Rgb::new(255, 255, 255)) >= 4.5);
+```
+
+### color::ColorStop
+
+```rust
+pub struct ColorStop { /* private fields */ }
+```
+
+One color of a gradient and where it sits.
+
+#### Examples
+
+```rust
+use helpers4::color::{ColorStop, Rgba};
+
+let half_red = ColorStop::new(0.5, Rgba::new(255, 0, 0, 255));
+assert_eq!(half_red.offset, 0.5);
+```
+
+### color::gradient_color_at
+
+```rust
+pub fn gradient_color_at(stops: &[ColorStop], t: f64) -> Option<Rgba>
+```
+
+The color of a gradient at a position, for a color scale (a heat map, a gauge) or for a
+renderer that has no gradient of that kind.
+
+The colors are mixed in sRGB with a straight alpha, channel by channel, as SVG gradients do.
+CSS gradients mix premultiplied colors, which only differs between two stops of different
+opacity. The first and the last colors go on past their stops.
+
+Stops are read in the order given: as in SVG and CSS, one placed before the previous one is
+moved to it. Where several stops share a position, the color changes at once, and the position
+itself has the last of their colors.
+
+#### Arguments
+
+- `stops` - The colors of the gradient.
+- `t` - The position, `0.0` to `1.0` from the start to the end. A `NaN` is the start.
+
+#### Returns
+
+The color, or `None` without any stop.
+
+#### Examples
+
+```rust
+use helpers4::color::{gradient_color_at, ColorStop, Rgba};
+
+let scale = [
+    ColorStop::new(0.0, Rgba::new(0, 0, 255, 255)),
+    ColorStop::new(1.0, Rgba::new(255, 0, 0, 255)),
+];
+assert_eq!(gradient_color_at(&scale, 0.5), Some(Rgba::new(128, 0, 128, 255)));
+assert_eq!(gradient_color_at(&scale, 2.0), Some(Rgba::new(255, 0, 0, 255)));
+assert_eq!(gradient_color_at(&[], 0.5), None);
 ```
 
 ### color::Hsb
@@ -3481,6 +3634,32 @@ The channels as floats from `0.0` to `1.0`, the way Figma, Sketch and Penpot sto
 use helpers4::color::Rgba;
 
 assert_eq!(Rgba::new(255, 51, 0, 255).to_unit(), [1.0, 0.2, 0.0, 1.0]);
+```
+
+#### Rgba::with_opacity
+
+```rust
+pub fn with_opacity(self, opacity: f64) -> Self
+```
+
+The same color with another opacity, for instance the one a design file stores apart from
+a `#rrggbb` color. It replaces the alpha the color had.
+
+##### Arguments
+
+- `opacity` - From `0.0` (transparent) to `1.0` (opaque), clamped to that range (a `NaN`
+  counts as `0.0`).
+
+##### Returns
+
+The color with that alpha.
+
+##### Examples
+
+```rust
+use helpers4::color::Rgba;
+
+assert_eq!(Rgba::new(255, 136, 0, 255).with_opacity(0.5), Rgba::new(255, 136, 0, 128));
 ```
 
 #### Rgba::to_rgb
@@ -5719,8 +5898,8 @@ SVG `matrix(a b c d e f)`.
 Enough to map between coordinate spaces: build and multiply transforms, invert one to bring a
 point back, take the bounding box of a transformed rectangle (hit areas, gradient bounds), place
 content in a container like CSS `object-fit` (`fit`), simplify a polyline, and work with SVG
-path data: parse it (`parse_path`), transform it by a matrix (`transform_path`) and write
-rectangles and ellipses as paths (`rounded_rect_path`, `ellipse_path`).
+path data: parse it (`parse_path`), transform it by a matrix (`transform_path`), measure it
+(`path_bounds`) and write rectangles and ellipses as paths (`rounded_rect_path`, `ellipse_path`).
 
 ### geometry::ellipse_path
 
@@ -5952,6 +6131,35 @@ let child = Matrix::new(2.0, 0.0, 0.0, 2.0, 0.0, 0.0);
 assert_eq!(parent.multiply(child).apply(Point::new(1.0, 1.0)), Point::new(102.0, 52.0));
 ```
 
+#### Matrix::about
+
+```rust
+pub fn about(self, origin: Point) -> Self
+```
+
+The same transformation around another point than the origin, which stays in place: CSS
+`transform-origin`. Use it to turn or flip a layer around its center, or to zoom at the
+pointer.
+
+##### Arguments
+
+- `origin` - The point to transform around.
+
+##### Returns
+
+The matrix that moves `origin` to `(0, 0)`, applies `self`, then moves it back.
+
+##### Examples
+
+```rust
+use helpers4::geometry::{Matrix, Point};
+
+let center = Point::new(50.0, 20.0);
+let flip = Matrix::scale(-1.0, 1.0).about(center);
+assert_eq!(flip.apply(center), center);
+assert_eq!(flip.apply(Point::new(0.0, 0.0)), Point::new(100.0, 0.0));
+```
+
 #### Matrix::invert
 
 ```rust
@@ -6119,6 +6327,40 @@ assert_eq!(commands[1], PathCommand::new('h', vec![10.0]));
 assert_eq!(commands.len(), 4);
 ```
 
+### geometry::path_bounds
+
+```rust
+pub fn path_bounds(d: &str) -> Result<Option<Rect>, ParsePathError>
+```
+
+The bounding box of SVG path data, e.g. to compute the `viewBox` of an icon.
+
+It is the box of the drawn line itself: the control points of a curve, which the curve does not
+reach, are not counted. The width of a stroke is not either.
+
+#### Arguments
+
+- `d` - The path data.
+
+#### Returns
+
+The bounding rectangle, or `None` for an empty path. A lone move (`"M5 5"`) counts as a point.
+
+#### Errors
+
+A `ParsePathError` if `d` is not valid path data.
+
+#### Examples
+
+```rust
+use helpers4::geometry::{path_bounds, Rect};
+
+assert_eq!(path_bounds("M10 10 h30 v-5 z")?, Some(Rect::new(10.0, 5.0, 30.0, 5.0)));
+// The curve goes half-way to its control point.
+assert_eq!(path_bounds("M0 0 Q5 10 10 0")?, Some(Rect::new(0.0, 0.0, 10.0, 5.0)));
+assert_eq!(path_bounds("")?, None);
+```
+
 ### geometry::PathCommand
 
 ```rust
@@ -6252,6 +6494,33 @@ use helpers4::geometry::Rect;
 let group = [Rect::new(0.0, 0.0, 10.0, 10.0), Rect::new(20.0, 5.0, 10.0, 10.0)];
 assert_eq!(Rect::bounding(&group), Some(Rect::new(0.0, 0.0, 30.0, 15.0)));
 assert_eq!(Rect::bounding(&[]), None);
+```
+
+#### Rect::from_points
+
+```rust
+pub fn from_points(points: impl IntoIterator<Item = Point>) -> Option<Self>
+```
+
+The smallest rectangle that contains all of `points`, e.g. the bounds of a polygon.
+
+##### Arguments
+
+- `points` - The points. One with a `NaN` coordinate is nowhere, and is left out.
+
+##### Returns
+
+The bounding rectangle, without width or height when the points are aligned, or `None` for
+no point.
+
+##### Examples
+
+```rust
+use helpers4::geometry::{Point, Rect};
+
+let line = [Point::new(5.0, 1.0), Point::new(2.0, 7.0)];
+assert_eq!(Rect::from_points(line), Some(Rect::new(2.0, 1.0, 3.0, 6.0)));
+assert_eq!(Rect::from_points([]), None);
 ```
 
 #### Rect::intersection
@@ -7853,6 +8122,122 @@ A field of an object.
 The field, or `None` when this is not an object or has no such field (a message omits its
 absent fields).
 
+#### Value::get_mut
+
+```rust
+pub fn get_mut(&mut self, name: &str) -> Option<&mut Self>
+```
+
+A field of an object, to change it in place.
+
+##### Arguments
+
+- `name` - The field name.
+
+##### Returns
+
+The field, or `None` when this is not an object or has no such field.
+
+#### Value::set
+
+```rust
+pub fn set(&mut self, name: &str, value: Self) -> bool
+```
+
+Gives an object a field: replaces the value it has under that name, in place, or adds the
+field at the end.
+
+##### Arguments
+
+- `name` - The field name.
+- `value` - Its value. It is not checked against a schema.
+
+##### Returns
+
+`true` if the field was set, `false` when this is not an object: nothing is changed then.
+
+##### Examples
+
+```rust
+use helpers4::kiwi::Value;
+
+let mut node = Value::Object(vec![]);
+assert!(node.set("opacity", Value::Float(0.5)));
+assert_eq!(node.get("opacity"), Some(&Value::Float(0.5)));
+assert!(!Value::Uint(1).set("opacity", Value::Float(0.5)));
+```
+
+#### Value::remove
+
+```rust
+pub fn remove(&mut self, name: &str) -> Option<Self>
+```
+
+Takes a field out of an object.
+
+##### Arguments
+
+- `name` - The field name.
+
+##### Returns
+
+The value it had, or `None` when this is not an object or has no such field.
+
+#### Value::get_path
+
+```rust
+pub fn get_path(&self, path: &[&str]) -> Option<&Self>
+```
+
+A field deep inside nested objects: one `get` after the other.
+
+##### Arguments
+
+- `path` - The field names, outermost first. An empty path is the value itself.
+
+##### Returns
+
+The field, or `None` as soon as one of them is missing.
+
+##### Examples
+
+```rust
+use helpers4::kiwi::Value;
+
+let size = Value::Object(vec![("x".into(), Value::Float(10.0))]);
+let node = Value::Object(vec![("size".into(), size)]);
+assert_eq!(node.get_path(&["size", "x"]).and_then(Value::as_f32), Some(10.0));
+assert_eq!(node.get_path(&["size", "z"]), None);
+```
+
+#### Value::items
+
+```rust
+pub fn items(&self, name: &str) -> &[Self]
+```
+
+The items of a list held by a field.
+
+##### Arguments
+
+- `name` - The field name.
+
+##### Returns
+
+The items, or an empty slice when the field is missing or is no list, as a message omits
+its empty fields.
+
+##### Examples
+
+```rust
+use helpers4::kiwi::Value;
+
+let fills = Value::Array(vec![Value::Uint(1), Value::Uint(2)]);
+let node = Value::Object(vec![("fills".into(), fills)]);
+assert_eq!(node.items("fills").len(), 2);
+assert!(node.items("strokes").is_empty());
+```
+
 #### Value::as_str
 
 ```rust
@@ -7936,6 +8321,29 @@ The value of a `float`.
 ##### Returns
 
 The float, or `None` for any other value.
+
+#### Value::as_f64
+
+```rust
+pub fn as_f64(&self) -> Option<f64>
+```
+
+The value of any number that an `f64` holds exactly: a `float`, an `int`, a `uint` or a
+`byte`.
+
+##### Returns
+
+The number, or `None` for any other value, `int64` and `uint64` included: they can be too
+large to be exact.
+
+##### Examples
+
+```rust
+use helpers4::kiwi::Value;
+
+assert_eq!(Value::Float(0.5).as_f64(), Some(0.5));
+assert_eq!(Value::Int(-3).as_f64(), Some(-3.0));
+```
 
 #### Value::as_bytes
 
@@ -9886,7 +10294,7 @@ assert_eq!(union_all(&[a, b, c]), HashSet::from([1, 2, 3, 4]));
 
 ## Module `string` (Cargo feature `string`)
 
-String manipulation and formatting helpers.
+String manipulation, escaping and formatting helpers.
 
 ### string::camel_case
 
@@ -10024,6 +10432,41 @@ assert_eq!(dedent("\n    Hello\n      World\n"), "Hello\n  World");
 assert_eq!(dedent("  a\n  b"), "a\nb");
 ```
 
+### string::escape_control
+
+```rust
+pub fn escape_control(s: &str) -> Cow<'_, str>
+```
+
+Makes the control characters of untrusted text visible, so that it can be printed in a
+terminal or written in a log: a name cannot clear the screen, forge a log line or show itself
+in another order than it is.
+
+Control characters (escape sequences, line breaks, tabs), line and paragraph separators and
+bidirectional controls are written as Rust writes them, such as `\n` or `\u{1b}`. Everything
+else is kept, accents and emoji included. A backslash is kept too: the result is meant to be
+read, not decoded.
+
+To remove the colors of a text instead, see `ansi::strip`.
+
+#### Arguments
+
+- `s` - The text to show.
+
+#### Returns
+
+The printable text, borrowed when there is nothing to escape.
+
+#### Examples
+
+```rust
+use helpers4::string::escape_control;
+
+assert_eq!(escape_control("a\nb"), "a\\nb");
+assert_eq!(escape_control("\u{1b}[2Jgone"), "\\u{1b}[2Jgone");
+assert_eq!(escape_control("café"), "café");
+```
+
 ### string::escape_html
 
 ```rust
@@ -10080,6 +10523,39 @@ use helpers4::string::escape_regex;
 
 assert_eq!(escape_regex("1 + 1 = 2?"), "1 \\+ 1 = 2\\?");
 assert_eq!(escape_regex("plain text"), "plain text");
+```
+
+### string::escape_xml
+
+```rust
+pub fn escape_xml(s: &str) -> Cow<'_, str>
+```
+
+Escapes text for an XML document: a text node or a quoted attribute value.
+
+`&`, `<`, `>`, `"` and `'` become entities, and a carriage return becomes `&#13;`, which a
+parser would otherwise turn into a line feed. The characters XML 1.0 forbids (most control
+characters, U+FFFE and U+FFFF) become U+FFFD, the replacement character: they would make the
+whole document unreadable, and `escape_html` keeps them.
+
+Tabs and line feeds are kept. In an attribute value, a parser reads them as spaces.
+
+#### Arguments
+
+- `s` - The text to escape.
+
+#### Returns
+
+The escaped text, borrowed when there is nothing to escape.
+
+#### Examples
+
+```rust
+use helpers4::string::escape_xml;
+
+assert_eq!(escape_xml("Tom & \"Jerry\""), "Tom &amp; &quot;Jerry&quot;");
+assert_eq!(escape_xml("a\u{0}b"), "a\u{fffd}b");
+assert_eq!(escape_xml("plain"), "plain");
 ```
 
 ### string::excerpt
@@ -10670,6 +11146,68 @@ assert_eq!(unescape_html("&amp;lt;"), "&lt;");
 assert_eq!(unescape_html("&unknown;"), "&unknown;");
 ```
 
+### string::byte_to_utf16_offset
+
+```rust
+pub fn byte_to_utf16_offset(text: &str, byte: usize) -> usize
+```
+
+The position in UTF-16 code units of a byte offset, the inverse of `utf16_to_byte_offset`.
+
+An offset in the middle of a character moves to the end of that character, and an offset past
+the end is the end of the text.
+
+#### Arguments
+
+- `text` - The text.
+- `byte` - The position, in bytes from the start.
+
+#### Returns
+
+The position in UTF-16 code units.
+
+#### Examples
+
+```rust
+use helpers4::string::byte_to_utf16_offset;
+
+let text = "é👍!";
+assert_eq!(text.find('!').map(|at| byte_to_utf16_offset(text, at)), Some(3));
+```
+
+### string::utf16_to_byte_offset
+
+```rust
+pub fn utf16_to_byte_offset(text: &str, units: usize) -> usize
+```
+
+The byte offset of a position counted in UTF-16 code units, as JavaScript, Java, the Language
+Server Protocol and many design files count them.
+
+A position in the middle of a character (between the two halves of a surrogate pair) moves to
+the end of that character, and a position past the end is the end of the text, so the result
+can always slice `text`.
+
+#### Arguments
+
+- `text` - The text.
+- `units` - The position, in UTF-16 code units from the start.
+
+#### Returns
+
+The position in bytes, always on a character boundary.
+
+#### Examples
+
+```rust
+use helpers4::string::utf16_to_byte_offset;
+
+let text = "é👍!";
+assert_eq!(&text[utf16_to_byte_offset(text, 1)..], "👍!");
+assert_eq!(&text[utf16_to_byte_offset(text, 3)..], "!");
+assert_eq!(utf16_to_byte_offset(text, 99), text.len());
+```
+
 ### string::words
 
 ```rust
@@ -10781,6 +11319,7 @@ URLs without a dependency: percent-encoding, query strings, a parser and referen
 `percent_encode` / `percent_decode` handle one component, `parse_query` / `build_query` turn a query
 string into pairs and back, `join_path` glues path pieces, and `Url` parses a whole URL (RFC 3986)
 and resolves relative references against it. Malformed input is an error, never a silent fix.
+`is_safe` judges the scheme of an untrusted link, read as a browser reads it.
 
 ### url::build_query
 
@@ -10813,6 +11352,42 @@ use helpers4::url::build_query;
 
 assert_eq!(build_query([("q", "rust lang"), ("page", "2")]), "q=rust%20lang&page=2");
 assert_eq!(build_query(Vec::<(&str, &str)>::new()), "");
+```
+
+### url::is_safe
+
+```rust
+pub fn is_safe(url: &str, schemes: &[&str]) -> bool
+```
+
+Whether an untrusted link may be followed: its scheme is one of `schemes`, or it has none (a
+path, a query or an anchor, which stays on the scheme of the page).
+
+The scheme is read as a browser reads it, not as `Url::parse` does:
+`"java\tscript:alert(1)"` is no valid URL, but a browser runs it. Only the scheme is judged, not
+where the link goes: `//example.com` and `https://example.com` are both safe to open.
+
+#### Arguments
+
+- `url` - The link, as written in the untrusted source.
+- `schemes` - The schemes to accept, in lower case and without the colon. `["http", "https",
+  "mailto", "tel"]` suits the links of a document.
+
+#### Returns
+
+`true` if the link has an accepted scheme or none. `localhost:3000` has the scheme
+`localhost`, for a browser too.
+
+#### Examples
+
+```rust
+use helpers4::url::is_safe;
+
+let schemes = ["http", "https", "mailto"];
+assert!(is_safe("https://example.com", &schemes));
+assert!(is_safe("/about?tab=1#team", &schemes));
+assert!(!is_safe("javascript:alert(1)", &schemes));
+assert!(!is_safe(" java\nscript:alert(1)", &schemes));
 ```
 
 ### url::join_path
